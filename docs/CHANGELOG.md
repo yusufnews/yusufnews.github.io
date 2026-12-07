@@ -16,3 +16,11 @@ No backend, no server-side sync, no accounts, no notifications, no SEO pre-rende
 ## 0.3.0-brand (local, unpublished) 2026-12-07
 - Yusuf's own logo adopted (original kept untouched at assets/brand/yusuf-news-logo-original.jpg). Derived, unaltered crops/resizes: header band, square mark (page+play icon) for favicon/PWA icons, maskable 512, OG image 1200x630. Old SVG logo removed. Palette changed to navy #0a2a66 + red #d60b0b. Added manifest.webmanifest, OG/Twitter meta (relative URLs: must become absolute at deploy), apple-touch-icon.
 - Known: 512px icon is upscaled from ~206px source crop (soft). Header tagline now only inside the logo image.
+## 0.4.0-pipeline (local, unpublished) 2026-12-07
+- Architecture changed per Yusuf: GitHub only (Pages + Actions + JSON). No backend, DB, accounts or sync: not built, not faked. Saved articles are stored in the browser only.
+- config/: sources.json (RT Arabic and Arab News disabled with reasons), categories.json, settings.json.
+- scripts/yn.py + ingest.py: staging, per-item validation, merge without deletion, retention 90 days, gate (>=50% sources OK, no existing article lost), SHA-256 manifest, verify before and after atomic swap, per-source status. Argaam dates reinterpreted as Riyadh time (feed labels local time as GMT; items showed 2-3h in the future).
+- Data layout: manifest, sources, categories, countries, settings, status, latest (120), feeds/category-*, feeds/country-*, days/YYYY-MM-DD, search/recent (7 days).
+- Frontend loads shards on demand, archive picker by day, stale-data warning (>3h), source status page.
+- Workflows (.github/workflows/ingest.yml, ci.yml) written and YAML-parsed only. Never run on GitHub.
+- Tests: scripts/tests/test_yn.py (14 unit/pipeline tests), scripts/tests/ui_test.py (13 UI interaction checks via Chrome DevTools).
