@@ -1,0 +1,27 @@
+[
+ {
+  "test": "service worker registered and active",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "page is controlled by the SW after reload",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "cache holds shell + data",
+  "pass": true,
+  "detail": "17"
+ },
+ {
+  "test": "offline reload: app shell and cached news still render",
+  "pass": true,
+  "detail": "27 cards online, 27 offline"
+ },
+ {
+  "test": "no JS errors",
+  "pass": true,
+  "detail": "[]"
+ }
+]

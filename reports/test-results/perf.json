@@ -1,0 +1,104 @@
+[
+ {
+  "name": "search/index.json raw KB",
+  "value": 796,
+  "pass": true,
+  "note": ""
+ },
+ {
+  "name": "search/index.json gzip KB (what GitHub Pages sends)",
+  "value": 225,
+  "pass": true,
+  "note": ""
+ },
+ {
+  "name": "app shell (html+css+js) raw KB",
+  "value": 46,
+  "pass": true,
+  "note": ""
+ },
+ {
+  "name": "whole site text files raw / gzip MB",
+  "value": "3.30 / 0.97",
+  "pass": null,
+  "note": ""
+ },
+ {
+  "name": "[desktop] first cards visible (s)",
+  "value": 0.15,
+  "pass": true,
+  "note": ""
+ },
+ {
+  "name": "[desktop] bytes transferred on home load KB (uncompressed local server)",
+  "value": 2045,
+  "pass": null,
+  "note": ""
+ },
+ {
+  "name": "images requested on home load (lazy)",
+  "value": 2,
+  "pass": true,
+  "note": ""
+ },
+ {
+  "name": "[desktop] filter change to rendered results (ms)",
+  "value": 17,
+  "pass": true,
+  "note": ""
+ },
+ {
+  "name": "[desktop] JS exceptions",
+  "value": 0,
+  "pass": true,
+  "note": ""
+ },
+ {
+  "name": "[mid Android (CPU 4x, 4G ~1.6Mbps, 150ms)] first cards visible (s)",
+  "value": 2.45,
+  "pass": true,
+  "note": ""
+ },
+ {
+  "name": "[mid Android (CPU 4x, 4G ~1.6Mbps, 150ms)] bytes transferred on home load KB (uncompressed local server)",
+  "value": 316,
+  "pass": null,
+  "note": ""
+ },
+ {
+  "name": "[mid Android (CPU 4x, 4G ~1.6Mbps, 150ms)] filter change to rendered results (ms)",
+  "value": 13,
+  "pass": true,
+  "note": ""
+ },
+ {
+  "name": "[mid Android (CPU 4x, 4G ~1.6Mbps, 150ms)] JS exceptions",
+  "value": 0,
+  "pass": true,
+  "note": ""
+ },
+ {
+  "name": "[slow (CPU 6x, 3G ~400kbps, 400ms)] first cards visible (s)",
+  "value": 8.2,
+  "pass": true,
+  "note": ""
+ },
+ {
+  "name": "[slow (CPU 6x, 3G ~400kbps, 400ms)] bytes transferred on home load KB (uncompressed local server)",
+  "value": 316,
+  "pass": null,
+  "note": ""
+ },
+ {
+  "name": "[slow (CPU 6x, 3G ~400kbps, 400ms)] filter change to rendered results (ms)",
+  "value": 20,
+  "pass": true,
+  "note": ""
+ },
+ {
+  "name": "[slow (CPU 6x, 3G ~400kbps, 400ms)] JS exceptions",
+  "value": 0,
+  "pass": true,
+  "note": ""
+ }
+]

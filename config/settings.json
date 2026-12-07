@@ -1,3 +1,14 @@
-{"schema_version":1,"retention_days":90,"max_item_age_days":30,"latest_size":120,"feed_size":100,"search_days":7,"summary_max":200,
-"gate":{"min_ok_source_ratio":0.5,"allow_article_loss":false},"user_agent":"YusufNewsBot/0.1 (+https://yusufnews.github.io)",
-"countries":{"EG":{"ar":"مصر","en":"Egypt"},"SA":{"ar":"السعودية","en":"Saudi Arabia"},"GCC":{"ar":"الخليج","en":"GCC"},"ARAB":{"ar":"العالم العربي","en":"Arab World"},"INT":{"ar":"دولي","en":"International"}}}
+{
+ "schema_version": 1,
+ "retention_days": 90,
+ "max_item_age_days": 30,
+ "latest_size": 120,
+ "feed_size": 100,
+ "search_days": 30,
+ "summary_max": 200,
+ "gate": {
+  "min_ok_source_ratio": 0.5,
+  "allow_article_loss": false
+ },
+ "user_agent": "YusufNewsBot/0.1 (+https://yusufnews.github.io)"
+}

@@ -1,0 +1,67 @@
+[
+ {
+  "test": "Android UA + touch emulation active",
+  "pass": true,
+  "detail": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 "
+ },
+ {
+  "test": "Pixel 412x915: no horizontal overflow on 7 pages x ar/en",
+  "pass": true,
+  "detail": "ok"
+ },
+ {
+  "test": "Pixel 412x915: smallest tap target >= 32px",
+  "pass": true,
+  "detail": "min 36px; small: []"
+ },
+ {
+  "test": "Pixel 412x915: header sticky takes <= 38% of viewport, or is non-sticky",
+  "pass": true,
+  "detail": "200px of 915px = 22%, position=static"
+ },
+ {
+  "test": "Pixel 412x915: body text >= 13px",
+  "pass": true,
+  "detail": "14.08"
+ },
+ {
+  "test": "Pixel 412x915: RTL page direction and first card inside viewport",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "touch: tapping 'Filters' opens the panel",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "touch: tapping a category chip filters (instant)",
+  "pass": true,
+  "detail": "284 ms incl. scroll"
+ },
+ {
+  "test": "touch: results match the engine after the tap",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "touch: tapping 'clear all' resets",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "mobile: custom date inputs visible and inside the viewport",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "images use native lazy loading",
+  "pass": true,
+  "detail": "4 images"
+ },
+ {
+  "test": "no JavaScript exceptions across all mobile runs",
+  "pass": true,
+  "detail": ""
+ }
+]

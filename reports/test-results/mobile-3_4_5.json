@@ -1,0 +1,82 @@
+[
+ {
+  "test": "Android UA + touch emulation active",
+  "pass": true,
+  "detail": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 "
+ },
+ {
+  "test": "Pixel 412x915: no horizontal overflow on 7 pages x ar/en",
+  "pass": true,
+  "detail": "ok"
+ },
+ {
+  "test": "Pixel 412x915: smallest tap target >= 32px",
+  "pass": true,
+  "detail": "min 36px; small: []"
+ },
+ {
+  "test": "Pixel 412x915: header sticky takes <= 38% of viewport, or is non-sticky",
+  "pass": true,
+  "detail": "200px of 915px = 22%, position=static"
+ },
+ {
+  "test": "Pixel 412x915: body text >= 13px",
+  "pass": true,
+  "detail": "14.08"
+ },
+ {
+  "test": "Pixel 412x915: RTL page direction and first card inside viewport",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "Large phone landscape 740x360: no horizontal overflow on 7 pages x ar/en",
+  "pass": true,
+  "detail": "ok"
+ },
+ {
+  "test": "Large phone landscape 740x360: smallest tap target >= 32px",
+  "pass": true,
+  "detail": "min 36px; small: []"
+ },
+ {
+  "test": "Large phone landscape 740x360: header sticky takes <= 38% of viewport, or is non-sticky",
+  "pass": true,
+  "detail": "152px of 360px = 42%, position=static"
+ },
+ {
+  "test": "Large phone landscape 740x360: body text >= 13px",
+  "pass": true,
+  "detail": "14.08"
+ },
+ {
+  "test": "Large phone landscape 740x360: RTL page direction and first card inside viewport",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "Tablet 768x1024: no horizontal overflow on 7 pages x ar/en",
+  "pass": true,
+  "detail": "ok"
+ },
+ {
+  "test": "Tablet 768x1024: smallest tap target >= 32px",
+  "pass": true,
+  "detail": "min 36px; small: []"
+ },
+ {
+  "test": "Tablet 768x1024: header sticky takes <= 38% of viewport, or is non-sticky",
+  "pass": true,
+  "detail": "152px of 1024px = 15%, position=sticky"
+ },
+ {
+  "test": "Tablet 768x1024: body text >= 13px",
+  "pass": true,
+  "detail": "14.08"
+ },
+ {
+  "test": "Tablet 768x1024: RTL page direction and first card inside viewport",
+  "pass": true,
+  "detail": ""
+ }
+]

@@ -1,0 +1,57 @@
+[
+ {
+  "test": "Android UA + touch emulation active",
+  "pass": true,
+  "detail": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 "
+ },
+ {
+  "test": "Tablet landscape 1024x768: no horizontal overflow on 7 pages x ar/en",
+  "pass": true,
+  "detail": "ok"
+ },
+ {
+  "test": "Tablet landscape 1024x768: smallest tap target >= 32px",
+  "pass": true,
+  "detail": "min 36px; small: []"
+ },
+ {
+  "test": "Tablet landscape 1024x768: header sticky takes <= 38% of viewport, or is non-sticky",
+  "pass": true,
+  "detail": "152px of 768px = 20%, position=sticky"
+ },
+ {
+  "test": "Tablet landscape 1024x768: body text >= 13px",
+  "pass": true,
+  "detail": "14.08"
+ },
+ {
+  "test": "Tablet landscape 1024x768: RTL page direction and first card inside viewport",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "Laptop 1440x900: no horizontal overflow on 7 pages x ar/en",
+  "pass": true,
+  "detail": "ok"
+ },
+ {
+  "test": "Laptop 1440x900: smallest tap target >= 32px",
+  "pass": true,
+  "detail": "min 36px; small: []"
+ },
+ {
+  "test": "Laptop 1440x900: header sticky takes <= 38% of viewport, or is non-sticky",
+  "pass": true,
+  "detail": "152px of 900px = 17%, position=sticky"
+ },
+ {
+  "test": "Laptop 1440x900: body text >= 13px",
+  "pass": true,
+  "detail": "14.08"
+ },
+ {
+  "test": "Laptop 1440x900: RTL page direction and first card inside viewport",
+  "pass": true,
+  "detail": ""
+ }
+]

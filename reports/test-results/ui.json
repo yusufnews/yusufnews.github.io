@@ -1,0 +1,302 @@
+[
+ {
+  "test": "home loads with cards",
+  "pass": true,
+  "detail": "27"
+ },
+ {
+  "test": "stat: total == stats.json total",
+  "pass": true,
+  "detail": "1,244 vs 1244"
+ },
+ {
+  "test": "stat: active sources == status.json",
+  "pass": true,
+  "detail": "28/29 vs 28/29"
+ },
+ {
+  "test": "stat: last 24h == stats.json",
+  "pass": true,
+  "detail": "684 vs 684"
+ },
+ {
+  "test": "stat: categories with news == real count",
+  "pass": true,
+  "detail": "15/15"
+ },
+ {
+  "test": "stat: countries covered == real count (excl. International/Other)",
+  "pass": true,
+  "detail": "14"
+ },
+ {
+  "test": "sections: breaking, latest, by-category, by-country, refresh",
+  "pass": true,
+  "detail": "8 cat tiles, 8 country tiles"
+ },
+ {
+  "test": "breaking section shows only items with a source marker (or the honest empty note)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "home order: newest first by publish time",
+  "pass": true,
+  "detail": "24"
+ },
+ {
+  "test": "pagination: 'show more' adds items and keeps newest-first across pages",
+  "pass": true,
+  "detail": "48 shown"
+ },
+ {
+  "test": "refresh button re-checks the data and reports the result",
+  "pass": true,
+  "detail": "لا توجد بيانات أحدث الآن · 03:38 م"
+ },
+ {
+  "test": "category chip filters instantly, all cards in that category",
+  "pass": true,
+  "detail": "29 ms, 24 cards"
+ },
+ {
+  "test": "results equal the engine's expected list for the URL",
+  "pass": true,
+  "detail": "#/?cat=sports"
+ },
+ {
+  "test": "chip toggles off and results change back",
+  "pass": true,
+  "detail": "35 ms"
+ },
+ {
+  "test": "country chip (EG) filters instantly",
+  "pass": true,
+  "detail": "35 ms, 24 cards"
+ },
+ {
+  "test": "clear-all removes every filter and returns to the default view",
+  "pass": true,
+  "detail": "#/"
+ },
+ {
+  "test": "period 1h: every shown card is within the last hour",
+  "pass": true,
+  "detail": "24 cards"
+ },
+ {
+  "test": "period 24h: every shown card is within 24h and order is newest-first",
+  "pass": true,
+  "detail": "24 cards"
+ },
+ {
+  "test": "choosing 'custom range' reveals from/to date inputs",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "custom range from=to=yesterday: only that day, inclusive",
+  "pass": true,
+  "detail": "24 cards on 2026-12-06"
+ },
+ {
+  "test": "custom range with from after to shows the empty state and a clear button",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "lang=en + images + 7d together match engine",
+  "pass": true,
+  "detail": "24 cards"
+ },
+ {
+  "test": "content type 'official' returns only official-source cards",
+  "pass": true,
+  "detail": "24 cards"
+ },
+ {
+  "test": "video filter returns cards that all carry the video badge",
+  "pass": true,
+  "detail": "24 cards"
+ },
+ {
+  "test": "official-sources filter equals engine",
+  "pass": true,
+  "detail": "24 cards"
+ },
+ {
+  "test": "multi-source + category combined",
+  "pass": true,
+  "detail": "24 cards"
+ },
+ {
+  "test": "content-type multi (opinion/analysis/interview) equals engine (may be 0: only proven types)",
+  "pass": true,
+  "detail": "2 cards"
+ },
+ {
+  "test": "French filter equals engine and every card is from the French source",
+  "pass": true,
+  "detail": "24 cards"
+ },
+ {
+  "test": "keyword filter typed in the box applies without losing focus",
+  "pass": true,
+  "detail": "#/?kw=oil%2C%D9%86%D9%81%D8%B7"
+ },
+ {
+  "test": "Arabic search returns results",
+  "pass": true,
+  "detail": "24 cards"
+ },
+ {
+  "test": "Arabic spelling variant (ه for ة) gives the same first page",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "English search returns results",
+  "pass": true,
+  "detail": "24 cards"
+ },
+ {
+  "test": "search + period + country + relevance sort together",
+  "pass": true,
+  "detail": "3 cards"
+ },
+ {
+  "test": "relevance sort via URL equals the engine's relevance order",
+  "pass": true,
+  "detail": "9 cards"
+ },
+ {
+  "test": "switching the sort select back to newest drops the sort param",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "search default sort stays newest-first",
+  "pass": true,
+  "detail": "9"
+ },
+ {
+  "test": "search with no hits: empty state",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "legacy #/c/economy redirects to the cat filter",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "header country select sets the country filter",
+  "pass": true,
+  "detail": "24"
+ },
+ {
+  "test": "archive day loads",
+  "pass": true,
+  "detail": "2026-12-07"
+ },
+ {
+  "test": "missing archive day shows empty state, no crash",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "save stores a snapshot",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "saved page lists it",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "unsave removes it",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "EN switch: ltr, English labels, categories translated",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "16 category choices in nav (All + 15)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "AR is rtl",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "theme toggles dark/light",
+  "pass": true,
+  "detail": "light->dark"
+ },
+ {
+  "test": "theme changes real colors",
+  "pass": true,
+  "detail": "rgb(14, 20, 25)"
+ },
+ {
+  "test": "sources page lists every source with status, counts and terms",
+  "pass": true,
+  "detail": "68 rows"
+ },
+ {
+  "test": "footer: 7 social icons with the exact approved URLs",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "footer links open in new tab with noopener noreferrer",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "privacy: no WhatsApp/phone/email links anywhere",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "about page: follow section with 7 links",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "static landing page /c/sports/ loads the app filtered to sports",
+  "pass": true,
+  "detail": "أخبار رياضة | Yusuf News"
+ },
+ {
+  "test": "landing page canonical + noscript headlines present",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "JSON-LD WebSite is valid JSON",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "sitemap.xml has the home + category + country pages",
+  "pass": true,
+  "detail": "32"
+ },
+ {
+  "test": "robots.txt allows crawling and points to the sitemap",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "no JavaScript exceptions in the whole desktop run",
+  "pass": true,
+  "detail": ""
+ }
+]

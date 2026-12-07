@@ -1,0 +1,47 @@
+[
+ {
+  "test": "all article URLs are https and absolute",
+  "pass": true,
+  "detail": "1244 articles"
+ },
+ {
+  "test": "no duplicate ids",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "no duplicate URLs",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "every article has title, source, valid ISO date",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "image URLs are https",
+  "pass": true,
+  "detail": "826 with image of 1244"
+ },
+ {
+  "test": "summary length <= 140 chars (snippet only, no full text)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "identical titles across stored articles (informational)",
+  "pass": true,
+  "detail": "3 repeated titles (different URLs; grouped by the dedup engine when across sources)"
+ },
+ {
+  "test": "article links reachable (live sample 150)",
+  "pass": true,
+  "detail": "statuses {'200': 123, '206': 21, '403': 1, '406': 5}; not ok: [(('un', 406), 3), (('unar', 406), 2)]"
+ },
+ {
+  "test": "images reachable (live sample 150)",
+  "pass": true,
+  "detail": "statuses {'206': 150}; not ok: []"
+ }
+]

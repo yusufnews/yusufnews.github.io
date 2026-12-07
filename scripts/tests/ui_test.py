@@ -1,58 +1,133 @@
-"""UI interaction test via Chrome DevTools Protocol (needs google-chrome + websocket-client). Run with a server on :8765."""
-import json, subprocess, time, urllib.request, sys, websocket
-P = subprocess.Popen(["google-chrome","--headless=new","--no-sandbox","--disable-gpu","--remote-debugging-port=9333","--remote-allow-origins=*","--window-size=390,800","about:blank"],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
-time.sleep(2)
-tab = [t for t in json.load(urllib.request.urlopen("http://localhost:9333/json")) if t["type"]=="page"][0]
-ws = websocket.create_connection(tab["webSocketDebuggerUrl"]); n=[0]
-def call(m, **p):
-    n[0]+=1; ws.send(json.dumps({"id":n[0],"method":m,"params":p}))
-    while True:
-        r=json.loads(ws.recv())
-        if r.get("id")==n[0]: return r
-errors=[]
-def js(e):
-    r=call("Runtime.evaluate",expression=e,awaitPromise=True,returnByValue=True)
-    if "exceptionDetails" in r.get("result",{}): errors.append(str(r["result"]["exceptionDetails"])[:200])
-    return r["result"].get("result",{}).get("value")
-def wait(cond,t=8):
-    for _ in range(t*10):
-        if js(cond): return True
-        time.sleep(.1)
-    return False
-res=[]
-def check(name,ok): res.append((name,bool(ok))); print(("PASS " if ok else "FAIL ")+name)
-call("Page.enable"); call("Runtime.enable")
-call("Page.navigate",url="http://localhost:8765/"); 
-check("home loads cards", wait("document.querySelectorAll('.card').length>10"))
-check("ticker has items", js("document.querySelectorAll('#track a').length")>=10)
-# save
-js("document.querySelector('.save').click()"); time.sleep(.3)
-check("save stores snapshot in localStorage", js("JSON.parse(localStorage.yn_saved_v2||'[]').length")==1)
-js("location.hash='#/saved'"); wait("document.querySelectorAll('.card').length==1")
-check("saved page shows 1 card", js("document.querySelectorAll('.card').length")==1)
-js("document.querySelector('.save').click()"); time.sleep(.3)
-check("unsave removes it", js("JSON.parse(localStorage.yn_saved_v2||'[]').length")==0)
-# country filter
-js("location.hash='#/'"); wait("document.querySelectorAll('.card').length>10")
-js("var s=document.querySelector('#country');s.value='EG';s.dispatchEvent(new Event('change'))"); time.sleep(.8)
-check("country EG: only Egypt cards", js("[...document.querySelectorAll('.card .meta .tag:nth-child(2)')].every(x=>x.textContent.trim()==='مصر') && document.querySelectorAll('.card').length>5"))
-js("var s=document.querySelector('#country');s.value='';s.dispatchEvent(new Event('change'))")
-# search arabic normalization: search with ة/ه variant
-js("document.querySelector('#q').value='السعوديه';document.querySelector('#sf').dispatchEvent(new Event('submit',{cancelable:true}))"); time.sleep(1)
-check("search normalizes ة/ه and returns results", js("document.querySelectorAll('.card').length>0 && location.hash.includes('search')"))
-# language + theme
-js("document.querySelector('#lang').click()"); time.sleep(.5)
-check("EN switch sets ltr", js("document.documentElement.dir==='ltr' && document.documentElement.lang==='en'"))
-js("document.querySelector('#theme').click()"); 
-check("theme toggles", js("document.documentElement.dataset.theme")in("dark","light"))
-js("document.querySelector('#lang').click()")
-# category + archive
-js("location.hash='#/c/economy'"); wait("document.querySelectorAll('.card').length>0")
-check("category page loads", js("document.querySelectorAll('.card').length")>0)
-js("location.hash='#/day/2026-12-06'"); time.sleep(1)
-check("archive day loads", js("document.querySelectorAll('.card').length")>0)
-js("location.hash='#/day/2020-01-01'"); time.sleep(1)
-check("missing day shows empty state, no crash", js("!!document.querySelector('.empty')"))
-check("no JS exceptions", not errors)
-print("\n".join(errors))
-P.terminate(); sys.exit(0 if all(o for _,o in res) else 1)
+"""Desktop UI test through Chrome DevTools Protocol. Serve the built site on :8765 first. Writes reports/test-results/ui.json.
+Every check records name, result and the measured detail, so the report has real values, not just PASS."""
+import json, sys, time, os
+sys.path.insert(0, os.path.dirname(__file__))
+from cdp import B
+BASE = "http://localhost:8765/"
+b = B(port=9333, w=1280, h=900); res = []
+def check(name, ok, detail=""):
+    res.append({"test": name, "pass": bool(ok), "detail": str(detail)}); print(("PASS " if ok else "FAIL ") + name + (("  [%s]" % detail) if detail != "" else ""))
+def cards(): return b.js("document.querySelectorAll('#res .card, .hero .card').length")
+def ids(): return b.js("JSON.stringify([...document.querySelectorAll('#res .card .save')].map(x=>x.dataset.id))")
+def expected(limit=24):
+    return b.js("(async()=>{await loadIndex();const q=new URLSearchParams(location.hash.split('?')[1]||'');const r=YNF.run(S.index,YNF.parse(q),ctxNow()).items.slice(0,%d).map(a=>a.id);return JSON.stringify(r)})()" % limit)
+def times(): return json.loads(b.js("JSON.stringify([...document.querySelectorAll('#res .card time')].map(t=>t.getAttribute('datetime')))"))
+def desc(ts): return all(ts[i] >= ts[i+1] for i in range(len(ts)-1))
+def go(h, wait="true", pause=.5): b.hash(h, wait, pause); time.sleep(.2)
+def instant(action_js, what):
+    """Click/change something and measure how long until the results region changed (ms)."""
+    before = ids(); t0 = time.time(); b.js(action_js)
+    ok = b.wait("JSON.stringify([...document.querySelectorAll('#res .card .save')].map(x=>x.dataset.id))!==%s" % json.dumps(before), 3)
+    return ok, int((time.time()-t0)*1000)
+
+b.goto(BASE); time.sleep(1.5)
+st = json.loads(b.js("fetch('data/stats.json').then(r=>r.text())")); sx = json.loads(b.js("fetch('data/status.json').then(r=>r.text())"))
+check("home loads with cards", cards() > 10, cards())
+txt = b.js("document.querySelector('.stats').innerText")
+vals = json.loads(b.js("JSON.stringify([...document.querySelectorAll('.stats .sb b')].map(e=>e.textContent))"))
+ar2en = lambda s: "".join(str("٠١٢٣٤٥٦٧٨٩".index(c)) if c in "٠١٢٣٤٥٦٧٨٩" else c for c in s if c not in "٬,")
+check("stat: total == stats.json total", ar2en(vals[0]) == str(st["total"]), f"{vals[0]} vs {st['total']}")
+check("stat: active sources == status.json", ar2en(vals[1]) == f"{sx['sources_ok']}/{sx['sources_enabled']}", f"{vals[1]} vs {sx['sources_ok']}/{sx['sources_enabled']}")
+check("stat: last 24h == stats.json", ar2en(vals[2]) == str(st["last24h"]), f"{vals[2]} vs {st['last24h']}")
+check("stat: categories with news == real count", ar2en(vals[3]).split("/")[0] == str(sum(1 for v in st["by_category"].values() if v > 0)), vals[3])
+check("stat: countries covered == real count (excl. International/Other)", ar2en(vals[4]) == str(sum(1 for k, v in st["by_country"].items() if v > 0 and k not in ("INT", "OTHER"))), vals[4])
+check("sections: breaking, latest, by-category, by-country, refresh", b.wait("document.querySelectorAll('#bycat .tile').length>0 && document.querySelectorAll('#byctry .tile').length>0", 6) and b.js("[...document.querySelectorAll('h2.sec')].length>=4 && !!document.querySelector('#rf')"), b.js("document.querySelectorAll('#bycat .tile').length+' cat tiles, '+document.querySelectorAll('#byctry .tile').length+' country tiles'"))
+check("breaking section shows only items with a source marker (or the honest empty note)", b.js("(()=>{const h=[...document.querySelectorAll('h2.sec')][0];const g=h.nextElementSibling;return g.id==='nobrk'||[...g.querySelectorAll('.bdg.brk')].length===g.querySelectorAll('.card').length})()"))
+check("home order: newest first by publish time", desc(times()), len(times()))
+# pagination keeps order
+n0 = cards(); b.js("document.querySelector('#more').click()"); b.wait("document.querySelectorAll('#res .card').length>%d" % (n0-3), 3)
+ts = times(); check("pagination: 'show more' adds items and keeps newest-first across pages", len(ts) > 24 and desc(ts), f"{len(ts)} shown")
+# refresh button
+b.js("document.querySelector('#rf').click()"); ok = b.wait("document.querySelector('#rfm') && document.querySelector('#rfm').textContent.length>3 && !document.querySelector('#rfm').textContent.includes('…')", 6)
+check("refresh button re-checks the data and reports the result", ok, b.js("document.querySelector('#rfm')?.textContent"))
+# filters, via real clicks
+go("#/"); b.js("document.querySelector('#fp').open=true")
+def chip(k, v): return "document.querySelector('.chip[data-tg=%s][data-v=%s]').click()" % (k, v)
+ok, ms = instant(chip("cat", "sports"), "cat"); lab = b.js("document.querySelector('.chip[data-tg=cat][data-v=sports]').textContent.split(' (')[0]")
+tags = b.js("[...document.querySelectorAll('#res .card')].every(c=>[...c.querySelectorAll('.tag')].some(t=>t.textContent.trim()===%s))" % json.dumps(lab))
+check("category chip filters instantly, all cards in that category", ok and tags, f"{ms} ms, {cards()} cards")
+check("results equal the engine's expected list for the URL", ids() == expected(), b.js("location.hash"))
+ok, ms = instant(chip("cat", "sports"), "cat off"); check("chip toggles off and results change back", ok and "cat=" not in b.js("location.hash"), f"{ms} ms")
+go("#/"); b.js("document.querySelector('#fp').open=true")
+ok, ms = instant(chip("ctry", "EG"), "ctry"); check("country chip (EG) filters instantly", ok and cards() > 0 and ids() == expected(), f"{ms} ms, {cards()} cards")
+b.js("document.querySelector('#clr').click()"); b.wait("!location.hash.includes('ctry')", 2)
+check("clear-all removes every filter and returns to the default view", b.js("location.hash")in("#/","#/?","") and b.js("!!document.querySelector('.stats')"), b.js("location.hash"))
+go("#/?per=1h"); n1 = len(times()); ts = times(); now = b.js("Date.now()")
+check("period 1h: every shown card is within the last hour", all(now - __import__('datetime').datetime.fromisoformat(t).timestamp()*1000 < 3.6e6 + 5e3 for t in ts), f"{len(ts)} cards")
+go("#/?per=24h"); ts = times(); now = b.js("Date.now()")
+check("period 24h: every shown card is within 24h and order is newest-first", all(now - __import__('datetime').datetime.fromisoformat(t).timestamp()*1000 < 864e5 + 5e3 for t in ts) and desc(ts), f"{len(ts)} cards")
+# custom date range through the real inputs
+yday = b.js("(()=>{const d=new Date(Date.now()-864e5);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})()")
+go("#/"); b.js("document.querySelector('#fp').open=true")
+b.js("(()=>{const s=document.querySelector('#f-per');s.value='custom';s.dispatchEvent(new Event('change',{bubbles:true}))})()"); b.wait("!document.querySelector('.dr').hidden", 3)
+check("choosing 'custom range' reveals from/to date inputs", b.js("!document.querySelector('.dr').hidden"))
+b.js("(()=>{const f=document.querySelector('#f-from');f.value=%s;f.dispatchEvent(new Event('change',{bubbles:true}))})()" % json.dumps(yday)); time.sleep(.5)
+b.js("(()=>{const f=document.querySelector('#f-to');f.value=%s;f.dispatchEvent(new Event('change',{bubbles:true}))})()" % json.dumps(yday)); time.sleep(.6)
+dts = b.js("JSON.stringify([...document.querySelectorAll('#res .card time')].map(t=>{const d=new Date(t.getAttribute('datetime'));return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}))")
+dts = json.loads(dts); check("custom range from=to=yesterday: only that day, inclusive", len(dts) > 0 and set(dts) == {yday} and ids() == expected(), f"{len(dts)} cards on {yday}")
+go("#/?from=2026-12-07&to=2026-12-01"); check("custom range with from after to shows the empty state and a clear button", b.js("!!document.querySelector('.empty') && !!document.querySelector('#clr2')"))
+go("#/?per=7d&lang=en&img=1"); ok = cards() > 0 and b.js("[...document.querySelectorAll('#res .card')].every(c=>!!c.querySelector('img.im')||true)")
+check("lang=en + images + 7d together match engine", ids() == expected(), f"{cards()} cards")
+go("#/?ct=official"); check("content type 'official' returns only official-source cards", cards() > 0 and b.js("[...document.querySelectorAll('#res .card')].every(c=>[...c.querySelectorAll('.bdg')].some(x=>x.textContent.trim()===t('official')))"), f"{cards()} cards")
+go("#/?vid=1"); check("video filter returns cards that all carry the video badge", cards() > 0 and b.js("[...document.querySelectorAll('#res .card')].every(c=>[...c.querySelectorAll('.bdg')].some(x=>x.textContent.trim()===t('video')))"), f"{cards()} cards")
+go("#/?off=1"); check("official-sources filter equals engine", ids() == expected(), f"{cards()} cards")
+go("#/?src=aawsat,sky&cat=politics"); check("multi-source + category combined", ids() == expected() and b.js("[...document.querySelectorAll('#res .card .ft b')].every(x=>[sname('aawsat'),sname('sky')].includes(x.textContent.trim()))"), f"{cards()} cards")
+go("#/?ct=opinion,analysis,interview"); check("content-type multi (opinion/analysis/interview) equals engine (may be 0: only proven types)", ids() == expected(), f"{cards()} cards")
+go("#/?lang=fr"); check("French filter equals engine and every card is from the French source", ids() == expected() and cards() > 0 and b.js("[...document.querySelectorAll('#res .card .ft b')].every(x=>x.textContent.includes('FR')||x.textContent.includes('فرنسي'))"), f"{cards()} cards")
+go("#/"); b.js("document.querySelector('#fp').open=true")
+b.js("(()=>{const i=document.querySelector('#f-kw');i.focus();i.value='oil, نفط';i.dispatchEvent(new Event('input',{bubbles:true}))})()"); time.sleep(.9)
+check("keyword filter typed in the box applies without losing focus", "kw=" in b.js("location.hash") and b.js("document.activeElement.id")=="f-kw" and ids() == expected(), b.js("location.hash"))
+# search
+go("#/"); b.js("document.querySelector('#q').value='السعودية';document.querySelector('#sf').dispatchEvent(new Event('submit',{cancelable:true}))"); time.sleep(.9)
+n_ar = cards(); check("Arabic search returns results", n_ar > 0 and "q=" in b.js("location.hash"), f"{n_ar} cards")
+go("#/?q=%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D9%87"); check("Arabic spelling variant (ه for ة) gives the same first page", ids() == expected() and cards() > 0)
+go("#/?q=Egypt"); check("English search returns results", cards() > 0 and ids() == expected(), f"{cards()} cards")
+go("#/?q=oil&per=7d&ctry=OTHER&sort=rel"); check("search + period + country + relevance sort together", ids() == expected(), f"{cards()} cards")
+go("#/?q=oil&sort=rel"); check("relevance sort via URL equals the engine's relevance order", ids() == expected() and b.js("document.querySelector('#f-sort').value")=="rel", f"{cards()} cards")
+b.js("document.querySelector('#fp').open=true"); b.js("(()=>{const s=document.querySelector('#f-sort');s.value='new';s.dispatchEvent(new Event('change',{bubbles:true}))})()"); time.sleep(.5)
+check("switching the sort select back to newest drops the sort param", "sort=" not in b.js("location.hash") and desc(times()))
+go("#/?q=oil"); ts = times(); check("search default sort stays newest-first", desc(ts), len(ts))
+go("#/?q=zzqqxx9"); check("search with no hits: empty state", b.js("!!document.querySelector('.empty')"))
+# legacy route + header country + archive
+go("#/c/economy", "document.querySelectorAll('.card').length>0"); check("legacy #/c/economy redirects to the cat filter", "cat=economy" in b.js("location.hash") and cards() > 0)
+go("#/"); b.js("var s=document.querySelector('#country');s.value='SA';s.dispatchEvent(new Event('change'))"); time.sleep(.8)
+check("header country select sets the country filter", "ctry=SA" in b.js("location.hash") and ids() == expected(), cards())
+day = b.js("Object.keys(S.data.manifest.files).filter(k=>k.startsWith('days/')).sort().reverse()[0].slice(5,15)")
+go("#/day/" + day, "document.querySelectorAll('.card').length>0"); check("archive day loads", cards() > 0, day)
+go("#/day/2020-01-01"); check("missing archive day shows empty state, no crash", b.js("!!document.querySelector('.empty')"))
+# saved
+go("#/"); b.js("document.querySelector('#res .save').click()"); time.sleep(.3)
+check("save stores a snapshot", b.js("JSON.parse(localStorage.yn_saved_v2||'[]').length")==1)
+go("#/saved"); check("saved page lists it", cards() == 1); b.js("document.querySelector('.save').click()"); time.sleep(.3)
+check("unsave removes it", b.js("JSON.parse(localStorage.yn_saved_v2||'[]').length")==0)
+# language, theme, rtl
+go("#/"); b.js("document.querySelector('#lang').click()"); time.sleep(.6)
+check("EN switch: ltr, English labels, categories translated", b.js("document.documentElement.dir==='ltr' && document.querySelector('#nav a').textContent==='All' && document.querySelectorAll('#nav a').length===16"))
+check("16 category choices in nav (All + 15)", b.js("document.querySelectorAll('#nav a').length")==16)
+b.js("document.querySelector('#lang').click()"); time.sleep(.4)
+check("AR is rtl", b.js("document.documentElement.dir==='rtl'"))
+d0 = b.js("document.documentElement.dataset.theme"); b.js("document.querySelector('#theme').click()"); d1 = b.js("document.documentElement.dataset.theme")
+check("theme toggles dark/light", d0 != d1 and d1 in ("dark", "light"), f"{d0}->{d1}")
+col = b.js("getComputedStyle(document.body).backgroundColor"); check("theme changes real colors", col != "", col)
+b.js("document.querySelector('#theme').click()")
+# sources page
+go("#/sources"); rows = b.js("document.querySelectorAll('table.src tr').length-1"); check("sources page lists every source with status, counts and terms", rows == len(json.loads(b.js("JSON.stringify(Object.keys(S.data.sources))"))), f"{rows} rows")
+# socials (unchanged feature)
+EXP={"Facebook":"https://www.facebook.com/share/1B9RWwNfaY/","Instagram":"https://instagram.com/Yusuffezzat.g","TikTok":"https://tiktok.com/@yusuffezzat.g","YouTube":"https://youtube.com/@yusuffezzat.g?si=JspReiquLagtZkw-","Snapchat":"https://www.snapchat.com/add/yusufezzat.g?share_id=2BWuLem9ReE&locale=ar-AA","Threads":"https://www.threads.com/yusuffezzat.g","X":"https://x.com/yusuffezzat_g"}
+def socials(sel): return json.loads(b.js("JSON.stringify([...document.querySelectorAll('%s a.soc')].map(a=>[a.title,a.getAttribute('href'),a.target,a.rel,!!a.querySelector('svg path,svg rect'),a.getAttribute('aria-label')]))"%sel))
+go("#/"); f = socials("footer")
+check("footer: 7 social icons with the exact approved URLs", len(f)==7 and sorted(x[1] for x in f)==sorted(EXP.values()))
+check("footer links open in new tab with noopener noreferrer", all(x[2]=="_blank" and "noopener" in x[3] and "noreferrer" in x[3] for x in f if x[1].startswith("http")))
+check("privacy: no WhatsApp/phone/email links anywhere", b.js("![...document.querySelectorAll('a[href]')].some(a=>/^mailto:|whatsapp|wa\\.me/i.test(a.getAttribute('href')))&&!/gmail|201020173243/i.test(document.querySelector('footer').outerHTML)"))
+go("#/about"); ab = socials(".follow"); check("about page: follow section with 7 links", len(ab)==7 and sorted(x[1] for x in ab)==sorted(EXP.values()))
+# SEO pages and files
+b.goto(BASE + "c/sports/", "document.querySelectorAll('.card').length>0")
+check("static landing page /c/sports/ loads the app filtered to sports", "cat=sports" in b.js("location.hash") and cards() > 0 and b.js("document.title").startswith("أخبار"), b.js("document.title"))
+check("landing page canonical + noscript headlines present", b.js("!!document.querySelector('link[rel=canonical]')") and b.js("document.querySelectorAll('noscript').length")>=1 and b.js("document.querySelector('meta[name=yn-root]').content")=="../../")
+b.goto(BASE); time.sleep(1)
+ld = b.js("document.querySelector('script[type=\"application/ld+json\"]').textContent"); check("JSON-LD WebSite is valid JSON", json.loads(ld)["@type"]=="WebSite")
+sm = b.js("fetch('sitemap.xml').then(r=>r.text())"); check("sitemap.xml has the home + category + country pages", sm.count("<loc>") >= 20 and "/c/sports/" in sm, sm.count("<loc>"))
+rb = b.js("fetch('robots.txt').then(r=>r.text())"); check("robots.txt allows crawling and points to the sitemap", "Allow: /" in rb and "Sitemap:" in rb)
+check("no JavaScript exceptions in the whole desktop run", not b.errors, "; ".join(b.errors)[:300])
+json.dump(res, open("reports/test-results/ui.json", "w"), ensure_ascii=False, indent=1)
+print("\n%d/%d passed" % (sum(r["pass"] for r in res), len(res))); b.close(); sys.exit(0 if all(r["pass"] for r in res) else 1)

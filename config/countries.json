@@ -1,0 +1,329 @@
+{
+ "countries": [
+  {
+   "id": "EG",
+   "ar": "مصر",
+   "en": "Egypt",
+   "kw": [
+    "مصر",
+    "مصري",
+    "مصريه",
+    "القاهره",
+    "الاسكندريه",
+    "السيسي",
+    "egypt",
+    "egyptian",
+    "cairo",
+    "alexandria",
+    "sisi",
+    "سيناء",
+    "الجيزه"
+   ]
+  },
+  {
+   "id": "SA",
+   "ar": "السعودية",
+   "en": "Saudi Arabia",
+   "kw": [
+    "السعوديه",
+    "سعودي",
+    "الرياض",
+    "جده",
+    "المملكه العربيه السعوديه",
+    "ولي العهد محمد بن سلمان",
+    "نيوم",
+    "saudi",
+    "riyadh",
+    "jeddah",
+    "neom",
+    "mbs",
+    "مكه المكرمه",
+    "المدينه المنوره"
+   ]
+  },
+  {
+   "id": "AE",
+   "ar": "الإمارات",
+   "en": "UAE",
+   "kw": [
+    "الامارات",
+    "اماراتي",
+    "دبي",
+    "ابوظبي",
+    "الشارقه",
+    "uae",
+    "emirati",
+    "dubai",
+    "abu dhabi",
+    "sharjah",
+    "emirates"
+   ]
+  },
+  {
+   "id": "KW",
+   "ar": "الكويت",
+   "en": "Kuwait",
+   "kw": [
+    "الكويت",
+    "كويتي",
+    "kuwait",
+    "kuwaiti"
+   ]
+  },
+  {
+   "id": "QA",
+   "ar": "قطر",
+   "en": "Qatar",
+   "kw": [
+    "دوله قطر",
+    "الدوحه",
+    "قطري",
+    "qatar",
+    "qatari",
+    "doha"
+   ]
+  },
+  {
+   "id": "BH",
+   "ar": "البحرين",
+   "en": "Bahrain",
+   "kw": [
+    "البحرين",
+    "بحريني",
+    "المنامه",
+    "bahrain",
+    "bahraini",
+    "manama"
+   ]
+  },
+  {
+   "id": "OM",
+   "ar": "عُمان",
+   "en": "Oman",
+   "kw": [
+    "سلطنه عمان",
+    "مسقط",
+    "عماني",
+    "oman",
+    "omani",
+    "muscat"
+   ]
+  },
+  {
+   "id": "JO",
+   "ar": "الأردن",
+   "en": "Jordan",
+   "kw": [
+    "الاردن",
+    "اردني",
+    "jordan",
+    "jordanian",
+    "amman",
+    "عمان الاردنيه"
+   ]
+  },
+  {
+   "id": "LB",
+   "ar": "لبنان",
+   "en": "Lebanon",
+   "kw": [
+    "لبنان",
+    "لبناني",
+    "بيروت",
+    "حزب الله",
+    "lebanon",
+    "lebanese",
+    "beirut",
+    "hezbollah"
+   ]
+  },
+  {
+   "id": "IQ",
+   "ar": "العراق",
+   "en": "Iraq",
+   "kw": [
+    "العراق",
+    "عراقي",
+    "بغداد",
+    "iraq",
+    "iraqi",
+    "baghdad",
+    "اربيل"
+   ]
+  },
+  {
+   "id": "PS",
+   "ar": "فلسطين",
+   "en": "Palestine",
+   "kw": [
+    "فلسطين",
+    "فلسطيني",
+    "غزه",
+    "الضفه الغربيه",
+    "رام الله",
+    "حماس",
+    "palestine",
+    "palestinian",
+    "gaza",
+    "west bank",
+    "hamas",
+    "ramallah"
+   ]
+  },
+  {
+   "id": "MA",
+   "ar": "المغرب",
+   "en": "Morocco",
+   "kw": [
+    "المغرب",
+    "مغربي",
+    "الرباط",
+    "morocco",
+    "moroccan",
+    "rabat",
+    "casablanca",
+    "الدار البيضاء"
+   ]
+  },
+  {
+   "id": "DZ",
+   "ar": "الجزائر",
+   "en": "Algeria",
+   "kw": [
+    "الجزائر",
+    "جزائري",
+    "algeria",
+    "algerian",
+    "algiers"
+   ]
+  },
+  {
+   "id": "TN",
+   "ar": "تونس",
+   "en": "Tunisia",
+   "kw": [
+    "تونس",
+    "تونسي",
+    "tunisia",
+    "tunisian",
+    "tunis"
+   ]
+  },
+  {
+   "id": "SD",
+   "ar": "السودان",
+   "en": "Sudan",
+   "kw": [
+    "السودان",
+    "سوداني",
+    "الخرطوم",
+    "الدعم السريع",
+    "sudan",
+    "sudanese",
+    "khartoum",
+    "rsf"
+   ]
+  },
+  {
+   "id": "OTHER",
+   "ar": "دول أخرى",
+   "en": "Other countries",
+   "kw": [
+    "سوريا",
+    "سوري",
+    "دمشق",
+    "ليبيا",
+    "ليبي",
+    "طرابلس",
+    "اليمن",
+    "يمني",
+    "صنعاء",
+    "الحوثي",
+    "ايران",
+    "ايراني",
+    "طهران",
+    "اسرائيل",
+    "اسرائيلي",
+    "تل ابيب",
+    "تركيا",
+    "تركي",
+    "انقره",
+    "امريكا",
+    "الولايات المتحده",
+    "واشنطن",
+    "ترامب",
+    "البيت الابيض",
+    "بريطانيا",
+    "لندن",
+    "فرنسا",
+    "باريس",
+    "المانيا",
+    "برلين",
+    "روسيا",
+    "موسكو",
+    "بوتين",
+    "اوكرانيا",
+    "الصين",
+    "بكين",
+    "الهند",
+    "اليابان",
+    "syria",
+    "syrian",
+    "libya",
+    "libyan",
+    "yemen",
+    "houthi",
+    "iran",
+    "iranian",
+    "tehran",
+    "israel",
+    "israeli",
+    "turkey",
+    "turkish",
+    "united states",
+    "american",
+    "america",
+    "washington",
+    "trump",
+    "white house",
+    "britain",
+    "british",
+    "london",
+    "france",
+    "french",
+    "paris",
+    "germany",
+    "german",
+    "berlin",
+    "russia",
+    "russian",
+    "moscow",
+    "putin",
+    "ukraine",
+    "ukrainian",
+    "china",
+    "chinese",
+    "beijing",
+    "india",
+    "japan",
+    "pakistan",
+    "brazil",
+    "canada",
+    "australia"
+   ]
+  },
+  {
+   "id": "INT",
+   "ar": "أخبار دولية",
+   "en": "International",
+   "kw": []
+  }
+ ],
+ "source_map": {
+  "EG": "EG",
+  "SA": "SA",
+  "INT": "INT",
+  "ARAB": "INT",
+  "GCC": "INT"
+ }
+}

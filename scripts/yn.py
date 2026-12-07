@@ -43,15 +43,100 @@ def norm_url(u):
 
 def item_id(url): return hashlib.sha1(norm_url(url).encode()).hexdigest()[:12]
 
-def classify(text, cats):
-    low = text.lower()
-    def hit(k):
-        k = k.lower()
-        return (re.search(r"(?<![a-z])" + re.escape(k) + r"(?![a-z])", low) is not None) if k.isascii() else k in low
+_AR_D = re.compile(r"[\u064B-\u065F\u0670\u0640]")
+def norm(t):
+    """Lowercase and fold Arabic spelling variants so keywords match regardless of hamza/taa/yaa forms."""
+    t = _AR_D.sub("", (t or "").lower())
+    return t.replace("أ", "ا").replace("إ", "ا").replace("آ", "ا").replace("ى", "ي").replace("ة", "ه")
+
+import functools
+@functools.lru_cache(maxsize=None)
+def _wre(k): return re.compile(r"(?<![a-z0-9])" + re.escape(k) + r"(?![a-z0-9])")
+
+def _hit(k, hay):
+    """k and hay are already normalized. ASCII keywords match whole words; Arabic ones match as substrings."""
+    if k.isascii(): return _wre(k).search(hay) is not None
+    return k in hay
+
+def classify(text, cats, title=None):
+    """Score-based: a keyword in the title counts 3, in the snippet 1; a category needs score >= 3
+    (one title hit or three snippet hits) so a stray word in a summary cannot decide the section.
+    Ties go to the earlier category in order_for_matching. Nothing reaching the threshold -> fallback category."""
+    low = norm(text); title_low = norm(title) if title is not None else low
     by = {c["id"]: c for c in cats["categories"]}
+    best, best_s = cats.get("fallback", "misc"), 2
     for cid in cats["order_for_matching"]:
-        if any(hit(k) for k in by[cid].get("kw", [])): return cid
-    return "general"
+        kws = by[cid].get("kw", [])
+        score = 3 * sum(1 for k in kws if _hit(k, title_low))
+        if title is not None: score += sum(1 for k in kws if _hit(k, low) and not _hit(k, title_low))
+        if score > best_s: best, best_s = cid, score
+    return best
+
+_PRE = {"", "ال", "و", "ب", "ل", "ف", "ك", "وال", "بال", "لل", "فال", "كال", "ول", "وب", "في", "من"}
+_SUF = {"", "ي", "يه", "ين", "ون", "ه", "ها", "ات", "ان", "ا", "يا"}
+def _find_kw(k, low, toks):
+    """Position of keyword k (normalized) in low, or -1. ASCII: whole word. Arabic single word: a token with an
+    optional clitic prefix/suffix (so 'مصر' does not match 'مصرف'). Arabic phrase: substring."""
+    if k.isascii():
+        m = _wre(k).search(low); return m.start() if m else -1
+    if " " in k: return low.find(k)
+    for pos, tok in toks:
+        i = tok.find(k)
+        if i >= 0 and tok[:i] in _PRE and tok[i + len(k):] in _SUF: return pos
+    return -1
+
+def detect_countries(title, summary, src_country, ctab, limit=2):
+    """Countries the text is about (by keyword, earliest mention first, title before summary).
+    No mention -> the source's own country (EG, SA) or International. Always returns at least one id."""
+    found = []
+    for text in (title, summary):
+        low = norm(text); toks = [(m.start(), m.group()) for m in re.finditer(r"\w+", low)]; pos = []
+        for c in ctab["countries"]:
+            hits = [h for h in (_find_kw(k, low, toks) for k in c.get("kw", [])) if h >= 0]
+            if hits: pos.append((min(hits), c["id"]))
+        for _, cid in sorted(pos):
+            if cid not in found: found.append(cid)
+    found = [c for c in found if c != "OTHER"] + [c for c in found if c == "OTHER"]   # a named Arab country outranks the generic bucket
+    if found: return found[:limit]
+    return [ctab.get("source_map", {}).get(src_country, src_country)]
+
+_SEG = {"opinion": ("opinion", "opinions", "comment", "commentisfree", "column", "columns", "editorial", "رأي", "الراي", "مقالات", "كتاب", "اراء", "آراء"),
+        "analysis": ("analysis", "explainer", "explainers", "تحليل", "تحليلات", "تقارير", "in-depth"),
+        "interview": ("interview", "interviews", "حوار", "حوارات", "مقابلة", "مقابلات", "q-and-a"),
+        "breaking": ("breaking", "breaking-news", "عاجل", "عاجل-الان", "flash")}
+_VID = ("video", "videos", "فيديو", "watch", "فيديوهات", "video-news")
+
+def content_signals(url, title, tags, media_types, src):
+    """Content types provable from the feed itself: URL section, feed category tags, title marker, media type, source kind.
+    Returns (types, has_video). 'regular' only means no special marker was found; it is not a claim."""
+    from urllib.parse import unquote
+    segs = [x.lower() for x in unquote(urlsplit(url).path).split("/") if x]
+    tg = [norm(x) for x in (tags or [])]; ttl = (title or "").strip()
+    ct = []
+    for kind, words in _SEG.items():
+        ws = {norm(w) for w in words}
+        if any(norm(sg) in ws for sg in segs) or any(t in ws for t in tg): ct.append(kind)
+    if re.match(r"^\s*(عاجل|breaking( news)?)\s*[:|\-–]", ttl, re.I) and "breaking" not in ct: ct.append("breaking")
+    if re.match(r"^\s*(interview|حوار|مقابلة)\s*[:|\-–]", ttl, re.I) and "interview" not in ct: ct.append("interview")
+    if re.match(r"^\s*(opinion|رأي)\s*[:|\-–]", ttl, re.I) and "opinion" not in ct: ct.append("opinion")
+    if src.get("official"): ct.append("official")
+    vid = any(m.startswith("video/") or m == "video" for m in (media_types or [])) or any(sg in _VID for sg in segs)
+    return (ct or ["regular"]), bool(vid)
+
+def enrich(a, src, cats, ctab):
+    """Derived fields from stored article fields + source config. Pure and repeatable, so taxonomy changes re-apply to old items."""
+    force = src.get("force_category") if src else None
+    c = force or classify(a["title"] + " " + (a.get("summary") or ""), cats, title=a["title"])
+    if c == cats.get("fallback", "misc") and src and src.get("default_category"): c = src["default_category"]
+    a["category"] = c
+    a["ctry"] = detect_countries(a["title"], a.get("summary") or "", a.get("country", ""), ctab)
+    if "ct" not in a or "v" not in a:
+        ct, v = content_signals(a["url"], a["title"], [], [], src or {})
+        a.setdefault("ct", ct)
+        if v: a["v"] = 1
+    elif src and src.get("official") and "official" not in a["ct"]:
+        a["ct"] = [x for x in a["ct"] if x != "regular"] + ["official"]
+    return a
 
 def validate_item(a, now, max_age_days):
     """Returns (ok, reason)."""
@@ -72,7 +157,7 @@ def trim_xml(b):
         if i != -1: return b[:i + len(end)]
     return b
 
-def parse_feed(raw, src, cats, now, settings):
+def parse_feed(raw, src, cats, now, settings, ctab=None):
     """Parse feed bytes into (valid_items, reject_counts). Raises on unparsable XML."""
     root = ET.fromstring(trim_xml(raw))
     items, rej = [], {}
@@ -90,14 +175,23 @@ def parse_feed(raw, src, cats, now, settings):
         title = clean(t.text if t is not None else "")
         snippet = clean(s.text if s is not None else "")[:settings["summary_max"]]
         pub = parse_date(d.text, src.get("date_tz")) if d is not None and d.text else None
-        img = None
+        img = None; media = []; tags = []
         for c in it:
-            if c.tag.split('}')[-1] in ("enclosure", "thumbnail", "content") and (c.get("url") or "").startswith("https://") and "image" in (c.get("type") or "image"):
-                img = c.get("url"); break
+            ln = c.tag.split('}')[-1]
+            if ln == "category" and c.text and len(tags) < 8: tags.append(clean(c.text))
+            if ln in ("enclosure", "thumbnail", "content"):
+                ty = (c.get("type") or c.get("medium") or "").lower()
+                if ty: media.append(ty)
+                if img is None and (c.get("url") or "").startswith("https://") and "image" in (ty or "image") and not ty.startswith("video"): img = c.get("url")
         a = dict(id=item_id(link) if link else "", title=title, url=link, source=src["id"],
-                 published=pub.isoformat() if pub else "", lang=src["lang"], country=src["country"],
-                 category=src.get("default_category") or classify(title + " " + snippet, cats), summary=snippet if snippet != title else "")
+                 published=pub.isoformat() if pub else "", lang=src["lang"], country=src["country"], summary=snippet if snippet != title else "")
         if img: a["image"] = img
+        if ctab is not None and a["id"] and title:
+            ct, v = content_signals(link, title, tags, media, src)
+            a["ct"] = ct
+            if v: a["v"] = 1
+            enrich(a, src, cats, ctab)
+        else: a["category"] = src.get("default_category") or classify(title + " " + snippet, cats, title=title)
         ok, why = validate_item(a, now, settings["max_item_age_days"])
         if ok: items.append(a)
         else: rej[why] = rej.get(why, 0) + 1
@@ -148,25 +242,39 @@ def sha256(b): return hashlib.sha256(b).hexdigest()
 
 def dumps(o): return json.dumps(o, ensure_ascii=False, separators=(",", ":"), sort_keys=True).encode("utf-8")
 
-def build_files(arts, sources, cats, settings, status, now):
+SRC_KEYS = ("name_ar", "name_en", "site", "country", "lang", "type", "enabled", "official", "status", "terms_status", "terms_url")
+def build_files(arts, sources, cats, settings, status, now, ctab):
     """Return {relpath: bytes} for the whole data tree except manifest."""
     srt = sorted(arts.values(), key=lambda a: (a["published"], a["id"]), reverse=True)
     f = {}
-    f["sources.json"] = dumps({"sources": {s["id"]: {k: s[k] for k in ("name_ar","name_en","site","country","lang","type","enabled") if k in s} | ({"status": s["status"]} if "status" in s else {}) for s in sources}})
-    f["categories.json"] = dumps({"categories": [{k: c[k] for k in ("id","ar","en")} for c in cats["categories"]]})
-    f["countries.json"] = dumps(settings["countries"])
-    f["settings.json"] = dumps({k: settings[k] for k in ("schema_version","retention_days","latest_size","feed_size","search_days")})
-    f["status.json"] = dumps(status)
+    f["sources.json"] = dumps({"sources": {s["id"]: {k: s[k] for k in SRC_KEYS if k in s} for s in sources}})
+    f["categories.json"] = dumps({"categories": [{k: c[k] for k in ("id", "ar", "en")} for c in cats["categories"]]})
+    f["countries.json"] = dumps({"countries": [{k: c[k] for k in ("id", "ar", "en")} for c in ctab["countries"]]})
+    f["settings.json"] = dumps({k: settings[k] for k in ("schema_version", "retention_days", "latest_size", "feed_size", "search_days")})
+    gr = {}
+    for a in srt:
+        if a.get("group"): gr.setdefault(a["group"], []).append(a)
+    f["groups.json"] = dumps({"groups": {g: {"ids": [x["id"] for x in l], "sources": sorted({x["source"] for x in l}), "latest": l[0]["published"]} for g, l in gr.items()}})
     f["latest.json"] = dumps({"articles": srt[:settings["latest_size"]]})
     for c in cats["categories"]:
         f[f"feeds/category-{c['id']}.json"] = dumps({"articles": [a for a in srt if a["category"] == c["id"]][:settings["feed_size"]]})
-    for k in settings["countries"]:
-        f[f"feeds/country-{k}.json"] = dumps({"articles": [a for a in srt if a["country"] == k][:settings["feed_size"]]})
+    for c in ctab["countries"]:
+        f[f"feeds/country-{c['id']}.json"] = dumps({"articles": [a for a in srt if c["id"] in a["ctry"]][:settings["feed_size"]]})
     byday = {}
     for a in srt: byday.setdefault(a["published"][:10], []).append(a)
     for d, l in byday.items(): f[f"days/{d}.json"] = dumps({"date": d, "articles": l})
     cut = (now - dt.timedelta(days=settings["search_days"])).isoformat()
-    f["search/recent.json"] = dumps({"articles": [{k: a[k] for k in ("id","title","url","source","published","country","category","lang")} for a in srt if a["published"] >= cut]})
+    keep = ("id", "title", "url", "source", "published", "country", "ctry", "category", "lang", "image", "group", "ct", "v")
+    f["search/index.json"] = dumps({"articles": [{**{k: a[k] for k in keep if k in a}, **({"summary": a["summary"][:140]} if a.get("summary") else {})} for a in srt if a["published"] >= cut]})
+    # real aggregate numbers for the dashboard (computed here, never typed in)
+    h24 = (now - dt.timedelta(hours=24)).isoformat()
+    f["stats.json"] = dumps({"generated": now.isoformat(), "total": len(srt), "last24h": sum(1 for a in srt if a["published"] >= h24),
+        "by_category": {c["id"]: sum(1 for a in srt if a["category"] == c["id"]) for c in cats["categories"]},
+        "by_country": {c["id"]: sum(1 for a in srt if c["id"] in a["ctry"]) for c in ctab["countries"]},
+        "by_source": {s["id"]: sum(1 for a in srt if a["source"] == s["id"]) for s in sources if s.get("enabled")},
+        "groups": len(gr), "with_image": sum(1 for a in srt if a.get("image")), "with_video": sum(1 for a in srt if a.get("v"))})
+    f["status.json"] = b""   # placeholder, rewritten once the other files are sized
+    f["status.json"] = dumps(dict(status, data_bytes_estimate=sum(len(v) for v in f.values()), pages_limit_bytes=1000000000))
     return f
 
 class GateError(Exception): pass

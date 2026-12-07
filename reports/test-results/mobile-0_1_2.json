@@ -1,0 +1,82 @@
+[
+ {
+  "test": "Android UA + touch emulation active",
+  "pass": true,
+  "detail": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 "
+ },
+ {
+  "test": "Small Android 320x568: no horizontal overflow on 7 pages x ar/en",
+  "pass": true,
+  "detail": "ok"
+ },
+ {
+  "test": "Small Android 320x568: smallest tap target >= 32px",
+  "pass": true,
+  "detail": "min 36px; small: []"
+ },
+ {
+  "test": "Small Android 320x568: header sticky takes <= 38% of viewport, or is non-sticky",
+  "pass": true,
+  "detail": "200px of 568px = 35%, position=static"
+ },
+ {
+  "test": "Small Android 320x568: body text >= 13px",
+  "pass": true,
+  "detail": "14.08"
+ },
+ {
+  "test": "Small Android 320x568: RTL page direction and first card inside viewport",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "Android 360x740: no horizontal overflow on 7 pages x ar/en",
+  "pass": true,
+  "detail": "ok"
+ },
+ {
+  "test": "Android 360x740: smallest tap target >= 32px",
+  "pass": true,
+  "detail": "min 36px; small: []"
+ },
+ {
+  "test": "Android 360x740: header sticky takes <= 38% of viewport, or is non-sticky",
+  "pass": true,
+  "detail": "200px of 740px = 27%, position=static"
+ },
+ {
+  "test": "Android 360x740: body text >= 13px",
+  "pass": true,
+  "detail": "14.08"
+ },
+ {
+  "test": "Android 360x740: RTL page direction and first card inside viewport",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "iPhone-size 390x844: no horizontal overflow on 7 pages x ar/en",
+  "pass": true,
+  "detail": "ok"
+ },
+ {
+  "test": "iPhone-size 390x844: smallest tap target >= 32px",
+  "pass": true,
+  "detail": "min 36px; small: []"
+ },
+ {
+  "test": "iPhone-size 390x844: header sticky takes <= 38% of viewport, or is non-sticky",
+  "pass": true,
+  "detail": "200px of 844px = 24%, position=static"
+ },
+ {
+  "test": "iPhone-size 390x844: body text >= 13px",
+  "pass": true,
+  "detail": "14.08"
+ },
+ {
+  "test": "iPhone-size 390x844: RTL page direction and first card inside viewport",
+  "pass": true,
+  "detail": ""
+ }
+]

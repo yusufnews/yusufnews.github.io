@@ -1,0 +1,59 @@
+data: 1244 articles, now=2026-12-07T12:21:09.000Z
+PASS default sort: newest first by UTC publish time  [1244 items]
+PASS every item has a valid publish time
+PASS oldest-first is the exact reverse of newest-first
+PASS category=sports  [232 of 1244]
+PASS category multi (sports,ai)  [279 of 1244]
+PASS country=EG  [90 of 1244]
+PASS country multi (SA,AE)  [172 of 1244]
+PASS source multi (bbcar,sky)  [121 of 1244]
+PASS language=en  [527 of 1244]
+PASS language=ar  [693 of 1244]
+PASS language=fr is non-empty and every result is French (France 24 FR)  [24 items]
+PASS with images  [826 of 1244]
+PASS with video  [61 of 1244]
+PASS official sources  [99 of 1244]
+PASS content type official  [99 of 1244]
+PASS content type regular  [1143 of 1244]
+PASS period 1h  [67 of 1244]
+PASS period 6h  [308 of 1244]
+PASS period 12h  [411 of 1244]
+PASS period 24h  [684 of 1244]
+PASS period 48h  [884 of 1244]
+PASS period 7d  [1121 of 1244]
+PASS period 30d  [1244 of 1244]
+PASS custom range single day (2026-12-06)  [282 of 1244]
+PASS custom range from only  [790 of 1244]
+PASS custom range to only  [736 of 1244]
+PASS custom range reversed (from > to) returns 0
+PASS invalid date text is ignored, not crashing
+PASS keyword filter any-of (oil, نفط)  [21 of 1244]
+PASS combined = intersection of singles: cat=politics&ctry=EG  [8 items]
+PASS combined = intersection of singles: lang=en&img=1&per=24h  [72 items]
+PASS combined = intersection of singles: src=aawsat&cat=security&per=7d  [42 items]
+PASS combined = intersection of singles: ctry=PS&lang=ar&off=0  [22 items]
+PASS combined = intersection of singles: cat=sports&ct=regular&img=1&per=48h  [155 items]
+PASS combined = intersection of singles: ctry=OTHER,PS&cat=politics,security&lang=en&per=12h  [29 items]
+PASS search English single word  [13 hits]
+PASS search Arabic single word  [141 hits]
+PASS search Arabic spelling variants agree (ة/ه, أ/ا, ى/ي)
+PASS search multi-word is AND (subset of each single word)
+PASS search matches source name
+PASS search matches category name
+PASS search matches country name
+PASS search no-hit returns 0
+PASS search + period + country together
+PASS relevance sort is a permutation of the same result set
+PASS relevance: first result has the title containing the word when any does
+PASS relevance scores are non-increasing
+PASS relevance ties break newest-first
+PASS sort=rel without a query behaves as newest first
+PASS default (no sort param) with a query stays newest first
+PASS hide-duplicates is default and shows one item per event group  [1237 vs 1244 with duplicates]
+PASS hide-duplicates never removes items without a group
+PASS groups only link different sources
+PASS breaking badge requires a source marker and age < 24h
+PASS activeCount counts filters, not defaults
+PASS parse tolerates junk params
+
+56/56 passed, 0 failed

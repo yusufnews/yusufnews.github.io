@@ -1,0 +1,57 @@
+[
+ {
+  "test": "Android UA + touch emulation active",
+  "pass": true,
+  "detail": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 "
+ },
+ {
+  "test": "Small Android 320x568: no horizontal overflow on 7 pages x ar/en",
+  "pass": true,
+  "detail": "ok"
+ },
+ {
+  "test": "Small Android 320x568: smallest tap target >= 32px",
+  "pass": false,
+  "detail": "min 20px; small: ['SUMMARY']"
+ },
+ {
+  "test": "Small Android 320x568: sticky header takes <= 38% of viewport height",
+  "pass": true,
+  "detail": "200px of 568px = 35%"
+ },
+ {
+  "test": "Small Android 320x568: body text >= 13px",
+  "pass": true,
+  "detail": "14.08"
+ },
+ {
+  "test": "Small Android 320x568: RTL page direction and first card inside viewport",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "Android 360x740: no horizontal overflow on 7 pages x ar/en",
+  "pass": true,
+  "detail": "ok"
+ },
+ {
+  "test": "Android 360x740: smallest tap target >= 32px",
+  "pass": false,
+  "detail": "min 20px; small: ['SUMMARY']"
+ },
+ {
+  "test": "Android 360x740: sticky header takes <= 38% of viewport height",
+  "pass": true,
+  "detail": "200px of 740px = 27%"
+ },
+ {
+  "test": "Android 360x740: body text >= 13px",
+  "pass": true,
+  "detail": "14.08"
+ },
+ {
+  "test": "Android 360x740: RTL page direction and first card inside viewport",
+  "pass": true,
+  "detail": ""
+ }
+]

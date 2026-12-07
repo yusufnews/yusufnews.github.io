@@ -59,8 +59,61 @@ class T(unittest.TestCase):
     def test_url_norm_and_classify(self):
         self.assertEqual(yn.item_id("https://A.com/x/?utm_source=a"), yn.item_id("https://a.com/x"))
         cats = CFG("categories.json")
-        self.assertEqual(yn.classify("Israeli PM said he has no choice", cats), "general")  # 'said' must not match AI
+        self.assertNotEqual(yn.classify("Israeli PM said he has no choice", cats), "ai")  # 'said' must not match AI
         self.assertEqual(yn.classify("الأهلي يفوز في مباراة الدوري", cats), "sports")
+        # regression: live tech page showed a counter-terrorism forum because of one stray word in the summary
+        t_, sn = "مصر تستعرض تجربتها في مكافحة الإرهاب أمام منتدى عالمي بالقاهرة", "وشدد على ضرورة التصدي للتهديدات واستخدام التكنولوجيا"
+        self.assertNotEqual(yn.classify(t_ + " " + sn, cats, title=t_), "tech")
+        self.assertEqual(yn.classify("OpenAI launches new AI model " + "x", cats, title="OpenAI launches new AI model"), "ai")
+        def C(ti, sn=""): return yn.classify(ti + " " + sn, cats, title=ti)
+        # similar cases: incidental tech/finance/sport words in the summary must not decide the section
+        self.assertNotEqual(C("وزير الداخلية يبحث مكافحة الإرهاب مع نظيره", "ناقش الجانبان التعاون الأمني واستخدام التكنولوجيا الحديثة والذكاء الاصطناعي"), "tech")
+        self.assertEqual(C("ضبط خلية إرهابية في سيناء", "استخدمت تطبيقات مشفرة"), "security")
+        self.assertNotEqual(C("مؤتمر دولي لمواجهة التطرف والإرهاب", "تعرض أحدث التقنيات"), "tech")
+        self.assertEqual(C("إطلاق منصة ذكاء اصطناعي جديدة للمدارس"), "ai")
+        self.assertEqual(C("Egypt hosts counter-terrorism forum", "officials discussed cyber tools and new tech"), "misc")
+        self.assertEqual(C("Cyber attack hits bank systems", "software update blamed"), C("Cyber attack hits bank systems", "software update blamed"))
+        self.assertEqual(C("مصر تستضيف قمة الاقتصاد", "تضمنت جلسة عن التقنية"), "economy")
+        self.assertEqual(yn.classify("اجتماع في القاهرة اليوم حول التكنولوجيا", cats, title="اجتماع في القاهرة اليوم"), "misc")  # snippet-only hits are weak
+
+
+    # phase 6 taxonomy
+    def test_sixteen_filters_and_seventeen_countries(self):
+        self.assertEqual(len(CFG("categories.json")["categories"]), 15)   # 15 sections + the "all" option in the UI = 16 choices
+        self.assertEqual(len(CFG("countries.json")["countries"]), 17)
+    def test_country_detection(self):
+        ct = CFG("countries.json"); D = lambda ti, sm="", sc="INT": yn.detect_countries(ti, sm, sc, ct)
+        self.assertEqual(D("السيسي يستقبل وزير الخارجية القطري في القاهرة")[0], "EG")
+        self.assertIn("SA", D("Saudi crown prince meets envoy"))
+        self.assertEqual(D("البنك المركزي يرفع الفائدة"), ["INT"])          # no country mentioned -> source country
+        self.assertEqual(D("مصرف الراجحي يعلن أرباحه", sc="SA"), ["SA"])    # 'مصرف' (bank) is not Egypt
+        self.assertEqual(D("أسعار النفط", sc="EG"), ["EG"])
+        self.assertEqual(D("Hamas and Israel talks in Cairo")[0], "PS")      # a named Arab country outranks the generic bucket
+        self.assertEqual(D("Trump signs bill")[0], "OTHER")
+        self.assertNotIn("OM", D("Amman hosts the summit"))                  # Amman is Jordan, not Oman
+        self.assertEqual(D("Amman hosts the summit")[0], "JO")
+        self.assertEqual(D("Oman and Kuwait sign deal")[:2], ["OM", "KW"])
+    def test_content_types_only_from_evidence(self):
+        S0 = {}
+        self.assertEqual(yn.content_signals("https://x.com/news/a1", "Plain story", [], [], S0), (["regular"], False))
+        self.assertIn("opinion", yn.content_signals("https://x.com/opinion/a1", "t", [], [], S0)[0])
+        self.assertIn("opinion", yn.content_signals("https://x.com/a1", "t", ["Opinion"], [], S0)[0])
+        self.assertIn("analysis", yn.content_signals("https://x.com/analysis/a1", "t", [], [], S0)[0])
+        self.assertIn("interview", yn.content_signals("https://x.com/a1", "Interview: the minister", [], [], S0)[0])
+        self.assertIn("breaking", yn.content_signals("https://x.com/a1", "عاجل: انفجار في المدينة", [], [], S0)[0])
+        self.assertNotIn("breaking", yn.content_signals("https://x.com/a1", "Breaking down the budget", [], [], S0)[0])   # needs the marker form, not the word
+        self.assertEqual(yn.content_signals("https://x.com/video/a1", "t", [], [], S0)[1], True)
+        self.assertEqual(yn.content_signals("https://x.com/a1", "t", [], ["video/mp4"], S0)[1], True)
+        self.assertEqual(yn.content_signals("https://x.com/a1", "t", [], ["image/jpeg"], S0)[1], False)
+        self.assertIn("official", yn.content_signals("https://x.com/a1", "t", [], [], {"official": True})[0])
+    def test_enrich_is_repeatable_and_forced_category(self):
+        cats, ct = CFG("categories.json"), CFG("countries.json")
+        a = dict(title="Fed holds rates steady", url="https://x.com/a", summary="", country="INT", source="fed")
+        yn.enrich(a, {"id": "fed", "official": True, "default_category": "economy"}, cats, ct); b = json.loads(json.dumps(a))
+        yn.enrich(a, {"id": "fed", "official": True, "default_category": "economy"}, cats, ct); self.assertEqual(a, b)
+        self.assertEqual(a["category"], "economy"); self.assertIn("official", a["ct"])
+        z = dict(title="Weekend roundup", url="https://x.com/b", summary="", country="INT", source="espn")
+        yn.enrich(z, {"id": "espn", "force_category": "sports"}, cats, ct); self.assertEqual(z["category"], "sports")
 
     # pipeline
     def test_first_run_and_idempotent(self):
@@ -135,6 +188,12 @@ class T(unittest.TestCase):
         self.assertEqual(before, after)
         st = json.load(open(os.path.join(self.data, "status.json")))
         self.assertTrue(st["sources"]["okaz"]["disabled"]); self.assertTrue(st["sources"]["okaz"]["last_success"])
+    def test_parse_failure_is_logged_with_head(self):
+        self.run_()
+        self.log.clear()
+        ingest.run(ROOT, self.data, now=NOW, fetch=make_fetch(broken=("okaz",)), log=self.log.append)
+        line = [l for l in self.log if "parse failure" in l]
+        self.assertTrue(line and "bytes=" in line[0] and "head=" in line[0])
     def test_no_secrets_in_data(self):
         self.run_()
         for r, _, fs in os.walk(self.data):

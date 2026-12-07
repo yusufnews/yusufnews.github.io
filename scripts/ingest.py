@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Yusuf News ingestion. Collects into staging, validates, and swaps into data/ only if every check passes.
 Exit codes: 0 ok (data replaced or unchanged), 2 gate failed (data untouched), 1 crash (data untouched)."""
-import argparse, json, os, sys, time, shutil, subprocess, urllib.request, urllib.error, urllib.robotparser, datetime as dt
+import re, argparse, json, os, sys, time, shutil, subprocess, urllib.request, urllib.error, urllib.robotparser, datetime as dt
 from urllib.parse import urlsplit
 sys.path.insert(0, os.path.dirname(__file__))
 import yn
@@ -10,7 +10,10 @@ def http_fetch(url, ua, tries=3):
     last = None
     for i in range(tries):
         try:
-            return urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": ua}), timeout=20).read()
+            raw = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": ua, "Accept-Encoding": "gzip"}), timeout=20).read()
+            if raw[:2] == b"\x1f\x8b":
+                import gzip; raw = gzip.decompress(raw)   # some servers gzip regardless; decode, never guess
+            return raw
         except urllib.error.HTTPError as e:
             last = e
             if e.code in (401, 403, 404, 410): break   # restriction or missing: never retry or bypass
@@ -28,7 +31,8 @@ def robots_ok(url, ua, fetch):
 
 def run(root, data_dir, now=None, fetch=http_fetch, commit=False, log=print):
     cfg = lambda n: json.load(open(os.path.join(root, "config", n), encoding="utf-8"))
-    sources, cats, settings = cfg("sources.json")["sources"], cfg("categories.json"), cfg("settings.json")
+    sources, cats, settings, ctab = cfg("sources.json")["sources"], cfg("categories.json"), cfg("settings.json"), cfg("countries.json")
+    bysrc = {s["id"]: s for s in sources}
     now = now or dt.datetime.now(yn.UTC); now_iso = now.isoformat()
     old = yn.load_existing(data_dir)
     try: old_status = json.load(open(os.path.join(data_dir, "status.json"), encoding="utf-8"))
@@ -38,14 +42,18 @@ def run(root, data_dir, now=None, fetch=http_fetch, commit=False, log=print):
     st_out = {}
     for s in enabled:
         t0 = time.time(); prev = old_status.get("sources", {}).get(s["id"], {})
-        rec = {"ok": False, "items": 0, "added": 0, "rejected": {}, "ms": 0, "error": None,
+        rec = {"ok": False, "items": 0, "added": 0, "duplicate": 0, "rejected": {}, "ms": 0, "error": None,
                "last_success": prev.get("last_success"), "consecutive_failures": prev.get("consecutive_failures", 0)}
         try:
             if not robots_ok(s["url"], settings["user_agent"], fetch): raise PermissionError("robots_disallow")
-            items, rej = yn.parse_feed(fetch(s["url"], settings["user_agent"]), s, cats, now, settings)
+            raw = fetch(s["url"], settings["user_agent"])
+            try: items, rej = yn.parse_feed(raw, s, cats, now, settings, ctab)
+            except Exception as pe:   # diagnostics only: log size and a short printable head of what the server sent
+                head = re.sub(r"[^\x20-\x7e]", "?", raw[:160].decode("latin-1")) if isinstance(raw, bytes) else "?"
+                log(f"{s['id']:9} parse failure ({type(pe).__name__}) bytes={len(raw) if raw is not None else 0} head={head!r}"); raise
             if not items: raise ValueError("no_valid_items")
             arts, added = yn.merge(arts, items, now_iso)
-            rec.update(ok=True, items=len(items), added=added, rejected=rej, last_success=now_iso, consecutive_failures=0)
+            rec.update(ok=True, items=len(items), added=added, duplicate=len(items) - added, rejected=rej, last_success=now_iso, consecutive_failures=0)
             total_added += added
         except Exception as e:
             rec.update(error=type(e).__name__ + (":" + str(e) if isinstance(e, (PermissionError, ValueError)) else (":%s" % getattr(e, "code", "") if getattr(e, "code", None) else "")),
@@ -58,6 +66,7 @@ def run(root, data_dir, now=None, fetch=http_fetch, commit=False, log=print):
             prev = old_status.get("sources", {}).get(s["id"], {})
             st_out[s["id"]] = {**prev, "ok": False, "disabled": True, "reason": s.get("status", "disabled"), "items": 0, "added": 0}
     merged_total = len(arts)
+    for a in arts.values(): yn.enrich(a, bysrc.get(a["source"]), cats, ctab)   # re-apply taxonomy to every stored item
     arts, pruned = yn.prune(arts, now, settings["retention_days"])
     pruned_ids = {i for i in old if i not in arts}
     groups = yn.group_recent(arts)
@@ -67,7 +76,7 @@ def run(root, data_dir, now=None, fetch=http_fetch, commit=False, log=print):
     ok_n = sum(1 for r in statuses if r["ok"])
     status = {"generated": now_iso, "last_success_run": now_iso, "sources_enabled": len(enabled), "sources_ok": ok_n,
               "sources": st_out, "recent_runs": ([{"at": now_iso, "ok_sources": ok_n, "of": len(enabled), "added": total_added, "total": len(arts)}] + old_status.get("recent_runs", []))[:20]}
-    files = yn.build_files(arts, sources, cats, settings, status, now)
+    files = yn.build_files(arts, sources, cats, settings, status, now, ctab)
     staging = data_dir.rstrip("/") + ".staging"
     if os.path.exists(staging): shutil.rmtree(staging)
     counts = {"articles": len(arts), "groups": groups, "added_this_run": total_added}
