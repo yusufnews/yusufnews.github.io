@@ -13,3 +13,6 @@ No backend, no server-side sync, no accounts, no notifications, no SEO pre-rende
 - Youm7 fixed: feed uses Arabic non-RFC dates; parser added (assumes Africa/Cairo local time, cross-checked against fetch time). 20 items.
 - UI: "Also covered by" list on cards that belong to a story group.
 - docs/schema.sql: 16-table Postgres draft. NOT executed (no Postgres server available in sandbox), syntax unverified.
+## 0.3.0-brand (local, unpublished) 2026-12-07
+- Yusuf's own logo adopted (original kept untouched at assets/brand/yusuf-news-logo-original.jpg). Derived, unaltered crops/resizes: header band, square mark (page+play icon) for favicon/PWA icons, maskable 512, OG image 1200x630. Old SVG logo removed. Palette changed to navy #0a2a66 + red #d60b0b. Added manifest.webmanifest, OG/Twitter meta (relative URLs: must become absolute at deploy), apple-touch-icon.
+- Known: 512px icon is upscaled from ~206px source crop (soft). Header tagline now only inside the logo image.
