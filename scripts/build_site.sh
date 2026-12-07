@@ -5,4 +5,9 @@ out=${1:-_site}; rm -rf "$out"; mkdir -p "$out"
 cp -r index.html 404.html manifest.webmanifest favicon.ico css js assets "$out"/
 rsync -a --exclude .git data/ "$out"/data/ 2>/dev/null || { mkdir -p "$out/data"; (cd data && tar cf - --exclude=.git .) | (cd "$out/data" && tar xf -); }
 test -f "$out/data/manifest.json" || { echo "no data/manifest.json: refusing to build"; exit 3; }
+# Absolute URLs for social previews/canonical need the final site URL (SITE_URL, no trailing slash).
+if [ -n "${SITE_URL:-}" ]; then
+  sed -i "s#content=\"assets/og-image.jpg\"#content=\"${SITE_URL}/assets/og-image.jpg\"#g" "$out/index.html"
+  sed -i "s#<link rel=\"manifest\"#<link rel=\"canonical\" href=\"${SITE_URL}/\"><meta property=\"og:url\" content=\"${SITE_URL}/\"><link rel=\"manifest\"#" "$out/index.html"
+fi
 du -sh "$out"

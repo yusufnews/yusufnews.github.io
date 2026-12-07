@@ -119,6 +119,22 @@ class T(unittest.TestCase):
         self.assertEqual(ingest.run(ROOT, self.data, now=later, fetch=fetch, log=self.log.append), 0)
         arts = self.articles(); self.assertTrue(all(a["published"] >= (later - dt.timedelta(days=90)).isoformat() for a in arts.values()))
         self.assertEqual(len(arts), 3 * len(SRC))
+    def test_disabled_source_keeps_old_items(self):
+        self.run_(); before = {i for i, a in self.articles().items() if a["source"] == "okaz"}
+        self.assertTrue(before)
+        import copy
+        orig = ingest.json.load
+        # run again with okaz disabled via a temp config root
+        root = os.path.join(self.tmp, "root"); shutil.copytree(os.path.join(ROOT, "config"), os.path.join(root, "config"))
+        c = json.load(open(os.path.join(root, "config", "sources.json"))); 
+        for s_ in c["sources"]:
+            if s_["id"] == "okaz": s_["enabled"] = False
+        json.dump(c, open(os.path.join(root, "config", "sources.json"), "w"))
+        self.assertEqual(ingest.run(root, self.data, now=NOW, fetch=make_fetch(), log=self.log.append), 0)
+        after = {i for i, a in self.articles().items() if a["source"] == "okaz"}
+        self.assertEqual(before, after)
+        st = json.load(open(os.path.join(self.data, "status.json")))
+        self.assertTrue(st["sources"]["okaz"]["disabled"]); self.assertTrue(st["sources"]["okaz"]["last_success"])
     def test_no_secrets_in_data(self):
         self.run_()
         for r, _, fs in os.walk(self.data):

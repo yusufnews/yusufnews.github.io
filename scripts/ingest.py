@@ -53,6 +53,10 @@ def run(root, data_dir, now=None, fetch=http_fetch, commit=False, log=print):
         rec["ms"] = int((time.time() - t0) * 1000)
         statuses.append(rec); st_out[s["id"]] = rec
         log(f"{s['id']:9} ok={rec['ok']} items={rec['items']} added={rec['added']} rej={rec['rejected']} err={rec['error']}")
+    for s in sources:   # disabled sources keep their last known status (last_success etc.), never dropped
+        if not s.get("enabled"):
+            prev = old_status.get("sources", {}).get(s["id"], {})
+            st_out[s["id"]] = {**prev, "ok": False, "disabled": True, "reason": s.get("status", "disabled"), "items": 0, "added": 0}
     merged_total = len(arts)
     arts, pruned = yn.prune(arts, now, settings["retention_days"])
     pruned_ids = {i for i in old if i not in arts}
