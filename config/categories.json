@@ -1,0 +1,10 @@
+{"categories":[
+{"id":"general","ar":"عام","en":"General"},
+{"id":"politics","ar":"سياسة","en":"Politics","kw":["رئيس","وزير","حكومة","مجلس","قمة","ولي العهد","السيسي","president","minister","government","parliament","war","ceasefire"]},
+{"id":"economy","ar":"اقتصاد","en":"Economy","kw":["اقتصاد","البورصة","أسعار","الدولار","استثمار","بنك","تضخم","economy","market","oil","bank","inflation","trade"]},
+{"id":"tech","ar":"تقنية وذكاء اصطناعي","en":"Tech & AI","kw":["ذكاء اصطناعي","تقنية","تكنولوجيا","تطبيق","سيبراني","AI","tech","cyber","software"]},
+{"id":"health","ar":"صحة","en":"Health","kw":["صحة","مرض","مستشفى","دواء","علاج","health","hospital","disease","vaccine"]},
+{"id":"education","ar":"تعليم","en":"Education","kw":["تعليم","جامعة","مدرسة","طلاب","الثانوية","education","university","school"]},
+{"id":"sports","ar":"رياضة","en":"Sports","kw":["كرة","الأهلي","الزمالك","دوري","مباراة","منتخب","football","match","league","cup"]},
+{"id":"security","ar":"أمن وحوادث","en":"Security","kw":["هجوم","حريق","حادث","ضبط","قتلى","attack","killed","police","fire","strike"]}
+],"order_for_matching":["sports","economy","tech","health","education","security","politics"]}

@@ -1,0 +1,56 @@
+name: ingest-and-deploy
+on:
+  schedule:
+    - cron: "7,37 * * * *"        # every 30 min, off the busy top of the hour
+  workflow_dispatch: {}           # manual run from the Actions tab
+concurrency:
+  group: ingest
+  cancel-in-progress: false
+permissions:
+  contents: write                 # push to the data branch only
+  pages: write
+  id-token: write
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with: { ref: data, path: data }
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.12" }
+      - name: Unit tests (safety gate must pass its own tests first)
+        run: python scripts/tests/test_yn.py
+      - name: Collect, validate, swap (exit 2 = gate failed, data untouched)
+        run: python scripts/ingest.py --data-dir data --commit
+      - name: Push data branch
+        run: git -C data push origin HEAD:data
+      - name: Build site
+        run: ./scripts/build_site.sh _site
+      - uses: actions/upload-pages-artifact@v5
+        with: { path: _site }
+  deploy:
+    needs: ingest
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: "${{ steps.d.outputs.page_url }}" }
+    steps:
+      - id: d
+        uses: actions/deploy-pages@v5
+  backup:
+    needs: ingest
+    if: ${{ always() && needs.ingest.result == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: data, path: data }
+      - id: h
+        run: echo "hour=$(date -u +%H)" >> "$GITHUB_OUTPUT"
+      - if: steps.h.outputs.hour == '03'
+        run: tar czf data-backup.tgz --exclude=.git data
+      - if: steps.h.outputs.hour == '03'
+        uses: actions/upload-artifact@v7
+        with:
+          name: "data-backup-${{ github.run_id }}"
+          path: data-backup.tgz
+          retention-days: 30

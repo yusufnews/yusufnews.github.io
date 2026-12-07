@@ -1,0 +1,14 @@
+{"sources":[
+{"id":"almasry","name_ar":"المصري اليوم","name_en":"Al-Masry Al-Youm","url":"https://www.almasryalyoum.com/rss/rssfeeds","site":"www.almasryalyoum.com","country":"EG","lang":"ar","type":"rss","enabled":true},
+{"id":"youm7","name_ar":"اليوم السابع","name_en":"Youm7","url":"https://www.youm7.com/rss/SectionRss?SectionID=65","site":"www.youm7.com","country":"EG","lang":"ar","type":"rss","enabled":true,"notes":"Arabic non-RFC dates, assumed Cairo time"},
+{"id":"dne","name_ar":"ديلي نيوز إيجيبت","name_en":"Daily News Egypt","url":"https://www.dailynewsegypt.com/feed/","site":"www.dailynewsegypt.com","country":"EG","lang":"en","type":"rss","enabled":true},
+{"id":"okaz","name_ar":"عكاظ","name_en":"Okaz","url":"https://www.okaz.com.sa/rssFeed/0","site":"www.okaz.com.sa","country":"SA","lang":"ar","type":"rss","enabled":true},
+{"id":"argaam","name_ar":"أرقام","name_en":"Argaam","url":"https://www.argaam.com/ar/rss/ho-main-news?sectionid=1523","site":"www.argaam.com","country":"SA","lang":"ar","type":"rss","enabled":true,"default_category":"economy","date_tz":"Asia/Riyadh","notes":"RSS labels Riyadh local time as GMT (items appeared 2-3h in the future); reinterpreted as Asia/Riyadh"},
+{"id":"aawsat","name_ar":"الشرق الأوسط","name_en":"Asharq Al-Awsat","url":"https://aawsat.com/feed","site":"aawsat.com","country":"ARAB","lang":"ar","type":"rss","enabled":true,"notes":"feed has trailing junk after </rss>"},
+{"id":"sky","name_ar":"سكاي نيوز عربية","name_en":"Sky News Arabia","url":"https://www.skynewsarabia.com/rss.xml","site":"www.skynewsarabia.com","country":"ARAB","lang":"ar","type":"rss","enabled":true},
+{"id":"bbcar","name_ar":"بي بي سي عربي","name_en":"BBC Arabic","url":"https://feeds.bbci.co.uk/arabic/rss.xml","site":"feeds.bbci.co.uk","country":"INT","lang":"ar","type":"rss","enabled":true},
+{"id":"bbcme","name_ar":"بي بي سي الشرق الأوسط","name_en":"BBC Middle East","url":"https://feeds.bbci.co.uk/news/world/middle_east/rss.xml","site":"feeds.bbci.co.uk","country":"INT","lang":"en","type":"rss","enabled":true},
+{"id":"ajeng","name_ar":"الجزيرة بالإنجليزية","name_en":"Al Jazeera English","url":"https://www.aljazeera.com/xml/rss/all.xml","site":"www.aljazeera.com","country":"INT","lang":"en","type":"rss","enabled":true},
+{"id":"arabnews","name_ar":"عرب نيوز","name_en":"Arab News","url":"https://www.arabnews.com/rss.xml","site":"www.arabnews.com","country":"SA","lang":"en","type":"rss","enabled":false,"status":"blocked","notes":"HTTP 403 to our bot user agent; not bypassed"},
+{"id":"rtar","name_ar":"آر تي عربية (إعلام حكومي أجنبي)","name_en":"RT Arabic (foreign state media)","url":"https://arabic.rt.com/rss/","site":"arabic.rt.com","country":"INT","lang":"ar","type":"rss","enabled":false,"status":"skipped_terms","notes":"Feed works but no reuse terms found (copyright reserved, no terms page located). Yusuf: include only if terms clearly allow. Must be labeled if ever enabled."}
+]}
