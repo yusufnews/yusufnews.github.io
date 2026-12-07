@@ -2,6 +2,7 @@ const T={ar:{tag:"أخبارك من مصادرها، في مكان واحد.",go
 en:{tag:"Your News. Your Sources. One Platform.",go:"Search",search:"Search news…",latest:"Latest",foot:"Yusuf News shows headlines and links from original publishers and does not own their content.",sources:"Sources",about:"About",saved:"Saved",all:"All",read:"Read at source",pub:"Published",col:"Collected",min:"min",nodata:"No matching news.",loading:"Loading…",fail:"Could not load data.",upd:"Data updated",cnt:"items",anyCat:"All sections",anySrc:"All sources",anyLang:"All languages",sort:{new:"Newest",old:"Oldest"},more:"Show more",srcok:"OK",srcbad:"Failed on last fetch",total:"Items",st:"Status",site:"Site",aboutT:"About Yusuf News",aboutP:"A news aggregator built on open sources (RSS) with full attribution. We show the headline, a short snippet and the link to the source only. Classification is currently automatic and keyword-based, so it can be wrong. This is the Phase 2 (frontend) build; scheduled server-side sync is not enabled yet.",savedE:"No saved articles yet.",top:"Top"}};
 const COUNTRIES={"":{ar:"كل الدول",en:"All countries"},EG:{ar:"مصر",en:"Egypt"},SA:{ar:"السعودية",en:"Saudi Arabia"},ARAB:{ar:"العالم العربي",en:"Arab World"},INT:{ar:"دولي",en:"International"}};
 const CATS={general:{ar:"عام",en:"General"},politics:{ar:"سياسة",en:"Politics"},economy:{ar:"اقتصاد",en:"Economy"},tech:{ar:"تقنية وذكاء اصطناعي",en:"Tech & AI"},health:{ar:"صحة",en:"Health"},education:{ar:"تعليم",en:"Education"},sports:{ar:"رياضة",en:"Sports"},security:{ar:"أمن وحوادث",en:"Security"}};
+const GL={ar:"تغطية أخرى للخبر",en:"Also covered by"};
 const S={lang:localStorage.yn_lang||"ar",theme:localStorage.yn_theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"),data:null,saved:JSON.parse(localStorage.yn_saved||"[]"),limit:24};
 const $=s=>document.querySelector(s),t=k=>T[S.lang][k];
 const norm=s=>(s||"").toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه");
@@ -18,10 +19,12 @@ function apply(){document.documentElement.lang=S.lang;document.documentElement.d
  $("#country").innerHTML=Object.entries(COUNTRIES).map(([k,v])=>`<option value="${k}">${v[S.lang]}</option>`).join("");$("#country").value=localStorage.yn_country||"";
  const r=route();$("#nav").innerHTML=[["", t("all")],...Object.entries(CATS).map(([k,v])=>[k,v[S.lang]])].map(([k,l])=>`<a href="#/${k?"c/"+k:""}" class="${(r.p==="c/"+k||(!k&&(r.p===""||r.p==="search")))?"on":""}">${l}</a>`).join("")}
 function card(a,big){const sv=S.saved.includes(a.id);const rt=Math.max(1,Math.round((a.title+" "+a.summary).split(/\s+/).length/200));
+ const rel=a.group?S.data.articles.filter(x=>x.group===a.group&&x.id!==a.id):[];
+ const relH=rel.length?`<details class="rel"><summary>${GL[S.lang]} (${rel.length})</summary>${rel.map(x=>`<div><a href="${esc(x.url)}" target="_blank" rel="noopener nofollow">${esc(sname(x.source))}</a> · ${full(x.published)}</div>`).join("")}</details>`:"";
  return `<article class="card ${big?"big":""}">${a.image?`<img class="im" loading="lazy" src="${esc(a.image)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:""}<div class="b">
  <div class="meta"><span class="tag">${CATS[a.category][S.lang]}</span><span class="tag">${COUNTRIES[a.country][S.lang]}</span></div>
  <h3><a href="${esc(a.url)}" target="_blank" rel="noopener nofollow">${esc(a.title)}</a></h3>${a.summary&&a.summary!==a.title?`<p>${esc(a.summary.slice(0,150))}</p>`:""}
- <div class="ft"><span title="${t("pub")}: ${full(a.published)} | ${t("col")}: ${full(a.collected)}"><b>${esc(sname(a.source))}</b> · ${ago(a.published)}</span>
+ ${relH}<div class="ft"><span title="${t("pub")}: ${full(a.published)} | ${t("col")}: ${full(a.collected)}"><b>${esc(sname(a.source))}</b> · ${ago(a.published)}</span>
  <button class="save ${sv?"on":""}" data-id="${a.id}" aria-label="save" aria-pressed="${sv}">${sv?"★":"☆"}</button></div></div></article>`}
 function view(){if(!S.data)return;const r=route(),app=$("#app");let list=S.data.articles.slice();
  const ctry=localStorage.yn_country||"";

@@ -40,7 +40,17 @@ def cat(text):
     for c,kw in CATS:
         if any(hit(k) for k in kw): return c
     return "general"
+AR_M={"يناير":1,"فبراير":2,"مارس":3,"أبريل":4,"ابريل":4,"مايو":5,"يونيو":6,"يوليو":7,"أغسطس":8,"اغسطس":8,"سبتمبر":9,"أكتوبر":10,"اكتوبر":10,"نوفمبر":11,"ديسمبر":12}
+def ts_ar(s):
+    # Youm7 style: "الإثنين، 07 ديسمبر 2026 10:29 ص", local Cairo time (checked against fetch time)
+    from zoneinfo import ZoneInfo
+    m=re.search(r"(\d{1,2})\s+(\S+)\s+(\d{4})\s+(\d{1,2}):(\d{2})\s*([صم])",s)
+    if not m or m.group(2) not in AR_M: return None
+    h=int(m.group(4))%12+(12 if m.group(6)=="م" else 0)
+    return dt.datetime(int(m.group(3)),AR_M[m.group(2)],int(m.group(1)),h,int(m.group(5)),tzinfo=ZoneInfo("Africa/Cairo")).astimezone(dt.timezone.utc)
 def ts(s):
+    r=ts_ar(s)
+    if r: return r
     try: return parsedate_to_datetime(s).astimezone(dt.timezone.utc)
     except Exception: pass
     try: return dt.datetime.fromisoformat(s.replace("Z","+00:00")).astimezone(dt.timezone.utc)

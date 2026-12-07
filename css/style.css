@@ -53,3 +53,4 @@ table.src td,table.src th{padding:8px 12px;border-bottom:1px solid var(--line);t
 @media(max-width:640px){.search{order:5;flex-basis:100%;max-width:none}.bar{gap:8px}.sp{display:none}.brand{flex:1}}
 .card h3,.card p{overflow-wrap:anywhere}
 nav.cats a{flex-shrink:0}.ticker .track{min-width:max-content}
+.rel{font-size:.8rem;color:var(--mute)}.rel summary{cursor:pointer}.rel div{padding:2px 0}
