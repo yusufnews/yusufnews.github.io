@@ -24,3 +24,10 @@ No backend, no server-side sync, no accounts, no notifications, no SEO pre-rende
 - Frontend loads shards on demand, archive picker by day, stale-data warning (>3h), source status page.
 - Workflows (.github/workflows/ingest.yml, ci.yml) written and YAML-parsed only. Never run on GitHub.
 - Tests: scripts/tests/test_yn.py (14 unit/pipeline tests), scripts/tests/ui_test.py (13 UI interaction checks via Chrome DevTools).
+
+## v0.4.1-verify (local only)
+- Disabled sources keep their old articles and their last status (test added, 15 tests pass).
+- ingest.yml: per-job permissions, SITE_URL env for absolute OG/canonical URLs.
+- build_site.sh: SITE_URL substitution. 404.html works under a sub path.
+- New: simulate_workflow.sh (local bare origin), pwa_test.py, docs/VERIFICATION.md.
+- Icon redraw proposed in assets/icon-src/, NOT adopted pending approval.
