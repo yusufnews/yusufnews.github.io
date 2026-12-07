@@ -6,3 +6,6 @@
 - Fixed: Latin keyword substring misclassification ("said" matched "AI"); mobile overflow.
 ## Known gaps
 No backend, no server-side sync, no accounts, no notifications, no SEO pre-render, no breaking-news criteria, no clustering, categories are keyword rules. Not tested: Safari, Firefox, real phone.
+## 0.2.0-p4a (local, unpublished) 2026-12-07
+- Ingest: 3 tries with backoff (no retry on 401/403/404/410), robots.txt check, tolerant of trailing junk after </rss> (Asharq Al-Awsat), sync log data/sync-log.jsonl, status with timing/error per source, docs/SOURCES.md.
+- Dedupe: cross-source title similarity (Arabic-normalized token overlap >= 0.6, same language, within 48h) adds a "group" id. Preliminary; frontend does not show groups yet.

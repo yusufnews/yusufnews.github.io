@@ -45,13 +45,37 @@ def ts(s):
     except Exception: pass
     try: return dt.datetime.fromisoformat(s.replace("Z","+00:00")).astimezone(dt.timezone.utc)
     except Exception: return None
-def fetch(u):
-    return urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":UA}),timeout=20).read()
+import time, urllib.robotparser
+def fetch(u, tries=3):
+    last=None
+    for i in range(tries):
+        try:
+            return urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":UA}),timeout=20).read()
+        except urllib.error.HTTPError as e:
+            last=e
+            if e.code in (401,403,404,410): break   # restriction or missing: never retry/bypass
+        except Exception as e: last=e
+        time.sleep(2**i)
+    raise last
+def trim(b):
+    for end in (b"</rss>",b"</feed>",b"</rdf:RDF>"):
+        i=b.rfind(end)
+        if i!=-1: return b[:i+len(end)]
+    return b
+def robots_ok(u):
+    p=urlsplit(u)
+    try:
+        rp=urllib.robotparser.RobotFileParser(); rp.parse(fetch(f"{p.scheme}://{p.netloc}/robots.txt",1).decode("utf8","ignore").splitlines())
+        return rp.can_fetch(UA,u)
+    except Exception: return True  # no readable robots.txt = no stated restriction
 def main():
     now=dt.datetime.now(dt.timezone.utc); arts=[]; status=[]
     for sid,ar,en,url,country,lang in SOURCES:
+        t0=time.time()
         try:
-            root=ET.fromstring(fetch(url)); n=0
+            if not robots_ok(url):
+                status.append(dict(source=sid,ok=False,count=0,error="robots_disallow",ms=0)); continue
+            root=ET.fromstring(trim(fetch(url))); n=0
             for it in root.iter():
                 tag=it.tag.split('}')[-1]
                 if tag not in("item","entry"): continue
@@ -72,13 +96,29 @@ def main():
                 arts.append(dict(id=hashlib.sha1(norm_url(link).encode()).hexdigest()[:12],title=title,url=link,source=sid,
                   published=pub.isoformat(),collected=now.isoformat(),country=country,lang=lang,category=cat(title+" "+snippet),
                   summary=snippet,image=img)); n+=1
-            status.append(dict(source=sid,ok=n>0,count=n))
+            status.append(dict(source=sid,ok=n>0,count=n,ms=int((time.time()-t0)*1000),error=None if n else 'no_items'))
         except Exception as e:
-            status.append(dict(source=sid,ok=False,count=0,error=type(e).__name__))
+            status.append(dict(source=sid,ok=False,count=0,error=type(e).__name__+(':'+str(getattr(e,'code','')) if getattr(e,'code',None) else ''),ms=int((time.time()-t0)*1000)))
     seen={};  
     for a in arts: seen.setdefault(norm_url(a["url"]),a)
     arts=sorted(seen.values(),key=lambda a:a["published"],reverse=True)
+    AN=lambda x:re.sub(r"[\u064B-\u065F\u0640]","",x).replace("أ","ا").replace("إ","ا").replace("آ","ا").replace("ى","ي").replace("ة","ه")
+    STOP=set("في من على الى عن مع هذا هذه the a an of to in on for and at is as by with".split())
+    def toks(a): return {w for w in re.findall(r"\w+",AN(a["title"].lower())) if len(w)>2 and w not in STOP}
+    T=[toks(a) for a in arts]; gid={}; groups=[]
+    for i,a in enumerate(arts):
+        for j in range(i):
+            if arts[j]["source"]==a["source"] or arts[j]["lang"]!=a["lang"]: continue
+            if abs((dt.datetime.fromisoformat(a["published"])-dt.datetime.fromisoformat(arts[j]["published"])).total_seconds())>172800: continue
+            u=T[i]|T[j]
+            if len(T[i])>=4 and len(T[j])>=4 and len(T[i]&T[j])/len(u)>=0.6:
+                g=gid.get(j) or gid.setdefault(j,len(groups)); 
+                if g==len(groups): groups.append([j])
+                groups[g].append(i); gid[i]=g; break
+    for g,m in enumerate(groups):
+        for i in m: arts[i]["group"]="g%d"%g
     src={s[0]:dict(ar=s[1],en=s[2],site=urlsplit(s[3]).netloc,country=s[4],lang=s[5]) for s in SOURCES}
+    open('data/sync-log.jsonl','a').write(json.dumps(dict(at=now.isoformat(),total=len(arts),groups=len(groups),status=status),ensure_ascii=False)+'\n')
     json.dump(dict(generated=now.isoformat(),sources=src,status=status,articles=arts[:600]),open("data/articles.json","w"),ensure_ascii=False)
     print(len(arts),status)
 main()
