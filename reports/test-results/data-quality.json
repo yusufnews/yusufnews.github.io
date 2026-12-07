@@ -1,0 +1,42 @@
+[
+ {
+  "test": "all titles Arabic-dominant",
+  "pass": true,
+  "detail": "0"
+ },
+ {
+  "test": "no duplicate URLs",
+  "pass": true,
+  "detail": "0"
+ },
+ {
+  "test": "no same-source duplicate titles",
+  "pass": true,
+  "detail": "0"
+ },
+ {
+  "test": "no future dates (>10 min)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "urls are http(s)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "images are https",
+  "pass": true,
+  "detail": "0"
+ },
+ {
+  "test": "newest-first order in latest, index, all feeds and day files",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "every enabled source has an item newer than 12h, or is under lateness monitoring",
+  "pass": true,
+  "detail": "{}"
+ }
+]

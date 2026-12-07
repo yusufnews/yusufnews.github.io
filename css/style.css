@@ -30,7 +30,7 @@ nav.cats a.on{background:var(--brand);color:#fff}[data-theme=dark] nav.cats a.on
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
 .filters select{padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
 .status{font-size:.8rem;color:var(--mute);margin:8px 0}
-h2.sec{margin:26px 0 10px;font-size:1.2rem;border-inline-start:5px solid var(--accent);padding-inline-start:10px}
+h1.sec,h2.sec{margin:26px 0 10px;font-size:1.2rem;border-inline-start:5px solid var(--accent);padding-inline-start:10px}
 .hero{display:grid;grid-template-columns:2fr 1fr;gap:14px}
 @media(max-width:800px){.hero{grid-template-columns:1fr}}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
@@ -112,3 +112,17 @@ nav.cats a{padding:8px 14px;min-height:38px;display:inline-flex;align-items:cent
 .rel summary{min-height:32px;display:flex;align-items:center}
 @media(max-height:480px){header,header.top,.top{position:static!important}}
 @media(max-width:640px){table.src th:nth-child(2),table.src td:nth-child(2),table.src th:nth-child(5),table.src td:nth-child(5),table.src th:nth-child(6),table.src td:nth-child(6){display:none}}
+h1.sec{font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.crumbs ol{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;padding:0;font-size:.85rem;color:var(--mute)}
+.crumbs li+li::before{content:"›";margin-inline-end:6px}
+.crumbs a{color:var(--brand)}
+#app{min-height:100vh}
+#seo-static{padding-block:20px}
+.seo-intro p{max-width:70ch;line-height:1.8}
+.seo-intro ul.lk{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0}
+.seo-intro ul.lk a{display:inline-block;padding:6px 12px;border:1px solid var(--line);border-radius:999px}
+.abar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0}
+.arm{background:var(--brand);color:#fff;border:0;border-radius:99px;padding:6px 12px;min-height:36px;cursor:pointer;font-size:.85rem}[data-theme=dark] .arm{color:#0e1419}
+.arm:hover{opacity:.85}
+@media(max-width:640px){.fp[open] .fgrid{max-height:40vh;overflow:auto}}

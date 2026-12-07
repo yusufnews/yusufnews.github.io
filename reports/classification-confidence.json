@@ -1,0 +1,75 @@
+{
+ "by_set": {
+  "labels": {
+   "medium": {
+    "n": 39,
+    "acc": 0.59
+   },
+   "high": {
+    "n": 73,
+    "acc": 0.808
+   },
+   "uncertain": {
+    "n": 8,
+    "acc": 0.25
+   }
+  },
+  "eval-labels": {
+   "medium": {
+    "n": 65,
+    "acc": 0.538
+   },
+   "uncertain": {
+    "n": 25,
+    "acc": 0.28
+   },
+   "high": {
+    "n": 60,
+    "acc": 0.883
+   }
+  },
+  "test2-labels": {
+   "uncertain": {
+    "n": 48,
+    "acc": 0.271
+   },
+   "medium": {
+    "n": 106,
+    "acc": 0.585
+   },
+   "high": {
+    "n": 143,
+    "acc": 0.818
+   },
+   "low": {
+    "n": 3,
+    "acc": 0.0
+   }
+  },
+  "test3-labels": {
+   "high": {
+    "n": 147,
+    "acc": 0.83
+   },
+   "medium": {
+    "n": 98,
+    "acc": 0.541
+   },
+   "uncertain": {
+    "n": 52,
+    "acc": 0.231
+   },
+   "low": {
+    "n": 3,
+    "acc": 0.0
+   }
+  }
+ },
+ "share_all_articles": {
+  "medium": 681,
+  "high": 1035,
+  "uncertain": 371,
+  "low": 10
+ },
+ "total": 2097
+}

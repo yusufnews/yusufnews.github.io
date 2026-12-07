@@ -1,4 +1,4 @@
-"""Phase-1 source probe: one polite request per candidate feed + robots.txt check with our UA. Writes reports/probe.json. No data is stored."""
+"""Source probe: one polite request per candidate feed + robots.txt check with our UA. Usage: probe_sources.py [candidates.json] [out.json]. No data is stored."""
 import json, sys, time, urllib.request, urllib.robotparser, urllib.error, concurrent.futures as cf
 from urllib.parse import urlsplit
 sys.path.insert(0, __file__.rsplit("/", 1)[0]); import yn
@@ -36,5 +36,5 @@ def probe(c):
 if __name__ == "__main__":
     cands = json.load(open(sys.argv[1] if len(sys.argv) > 1 else "config/candidates.json"))
     with cf.ThreadPoolExecutor(6) as ex: res = list(ex.map(probe, cands))
-    json.dump(res, open("reports/probe.json", "w"), ensure_ascii=False, indent=1)
+    json.dump(res, open(sys.argv[2] if len(sys.argv) > 2 else "reports/probe.json", "w"), ensure_ascii=False, indent=1)
     for r in res: print(f"{r['id']:16} {r['result']:14} http={r.get('http','-')} items={r.get('items','-')} date={r.get('with_date','-')} img={r.get('with_image','-')} robots={r['robots']}")

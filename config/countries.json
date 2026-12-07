@@ -225,13 +225,36 @@
    ]
   },
   {
-   "id": "OTHER",
-   "ar": "دول أخرى",
-   "en": "Other countries",
+   "id": "SY",
+   "ar": "سوريا",
+   "en": "Syria",
    "kw": [
     "سوريا",
     "سوري",
     "دمشق",
+    "حلب",
+    "syria",
+    "syrian",
+    "damascus"
+   ]
+  },
+  {
+   "id": "MR",
+   "ar": "موريتانيا",
+   "en": "Mauritania",
+   "kw": [
+    "موريتانيا",
+    "موريتاني",
+    "نواكشوط",
+    "mauritania",
+    "nouakchott"
+   ]
+  },
+  {
+   "id": "OTHER",
+   "ar": "دول أخرى",
+   "en": "Other countries",
+   "kw": [
     "ليبيا",
     "ليبي",
     "طرابلس",

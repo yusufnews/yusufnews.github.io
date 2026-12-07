@@ -73,7 +73,7 @@ go("#/?vid=1"); check("video filter returns cards that all carry the video badge
 go("#/?off=1"); check("official-sources filter equals engine", ids() == expected(), f"{cards()} cards")
 go("#/?src=aawsat,sky&cat=politics"); check("multi-source + category combined", ids() == expected() and b.js("[...document.querySelectorAll('#res .card .ft b')].every(x=>[sname('aawsat'),sname('sky')].includes(x.textContent.trim()))"), f"{cards()} cards")
 go("#/?ct=opinion,analysis,interview"); check("content-type multi (opinion/analysis/interview) equals engine (may be 0: only proven types)", ids() == expected(), f"{cards()} cards")
-go("#/?lang=fr"); check("French filter equals engine and every card is from the French source", ids() == expected() and cards() > 0 and b.js("[...document.querySelectorAll('#res .card .ft b')].every(x=>x.textContent.includes('FR')||x.textContent.includes('فرنسي'))"), f"{cards()} cards")
+go("#/?lang=fr"); check("French filter equals engine and shows zero cards (Arabic-only edition)", ids() == expected() and cards() == 0, f"{cards()} cards")
 go("#/"); b.js("document.querySelector('#fp').open=true")
 b.js("(()=>{const i=document.querySelector('#f-kw');i.focus();i.value='oil, نفط';i.dispatchEvent(new Event('input',{bubbles:true}))})()"); time.sleep(.9)
 check("keyword filter typed in the box applies without losing focus", "kw=" in b.js("location.hash") and b.js("document.activeElement.id")=="f-kw" and ids() == expected(), b.js("location.hash"))

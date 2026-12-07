@@ -7,17 +7,17 @@
  {
   "test": "stat: total == stats.json total",
   "pass": true,
-  "detail": "1,244 vs 1244"
+  "detail": "2,097 vs 2097"
  },
  {
   "test": "stat: active sources == status.json",
   "pass": true,
-  "detail": "28/29 vs 28/29"
+  "detail": "35/35 vs 35/35"
  },
  {
   "test": "stat: last 24h == stats.json",
   "pass": true,
-  "detail": "684 vs 684"
+  "detail": "1,482 vs 1482"
  },
  {
   "test": "stat: categories with news == real count",
@@ -27,7 +27,7 @@
  {
   "test": "stat: countries covered == real count (excl. International/Other)",
   "pass": true,
-  "detail": "14"
+  "detail": "17"
  },
  {
   "test": "sections: breaking, latest, by-category, by-country, refresh",
@@ -52,12 +52,12 @@
  {
   "test": "refresh button re-checks the data and reports the result",
   "pass": true,
-  "detail": "لا توجد بيانات أحدث الآن · 03:38 م"
+  "detail": "لا توجد بيانات أحدث الآن · 10:40 م"
  },
  {
   "test": "category chip filters instantly, all cards in that category",
   "pass": true,
-  "detail": "29 ms, 24 cards"
+  "detail": "39 ms, 24 cards"
  },
  {
   "test": "results equal the engine's expected list for the URL",
@@ -67,12 +67,12 @@
  {
   "test": "chip toggles off and results change back",
   "pass": true,
-  "detail": "35 ms"
+  "detail": "51 ms"
  },
  {
   "test": "country chip (EG) filters instantly",
   "pass": true,
-  "detail": "35 ms, 24 cards"
+  "detail": "44 ms, 24 cards"
  },
  {
   "test": "clear-all removes every filter and returns to the default view",
@@ -107,7 +107,7 @@
  {
   "test": "lang=en + images + 7d together match engine",
   "pass": true,
-  "detail": "24 cards"
+  "detail": "0 cards"
  },
  {
   "test": "content type 'official' returns only official-source cards",
@@ -132,12 +132,12 @@
  {
   "test": "content-type multi (opinion/analysis/interview) equals engine (may be 0: only proven types)",
   "pass": true,
-  "detail": "2 cards"
+  "detail": "24 cards"
  },
  {
-  "test": "French filter equals engine and every card is from the French source",
+  "test": "French filter equals engine and shows zero cards (Arabic-only edition)",
   "pass": true,
-  "detail": "24 cards"
+  "detail": "0 cards"
  },
  {
   "test": "keyword filter typed in the box applies without losing focus",
@@ -162,12 +162,12 @@
  {
   "test": "search + period + country + relevance sort together",
   "pass": true,
-  "detail": "3 cards"
+  "detail": "0 cards"
  },
  {
   "test": "relevance sort via URL equals the engine's relevance order",
   "pass": true,
-  "detail": "9 cards"
+  "detail": "0 cards"
  },
  {
   "test": "switching the sort select back to newest drops the sort param",
@@ -177,7 +177,7 @@
  {
   "test": "search default sort stays newest-first",
   "pass": true,
-  "detail": "9"
+  "detail": "0"
  },
  {
   "test": "search with no hits: empty state",
@@ -247,7 +247,7 @@
  {
   "test": "sources page lists every source with status, counts and terms",
   "pass": true,
-  "detail": "68 rows"
+  "detail": "94 rows"
  },
  {
   "test": "footer: 7 social icons with the exact approved URLs",
@@ -287,7 +287,7 @@
  {
   "test": "sitemap.xml has the home + category + country pages",
   "pass": true,
-  "detail": "32"
+  "detail": "74"
  },
  {
   "test": "robots.txt allows crawling and points to the sitemap",

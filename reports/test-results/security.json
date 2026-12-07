@@ -1,0 +1,92 @@
+[
+ {
+  "test": "XSS payloads did not execute on #/",
+  "pass": true,
+  "detail": "undefined"
+ },
+ {
+  "test": "no javascript:/data: href or src in the DOM on #/",
+  "pass": true,
+  "detail": "0"
+ },
+ {
+  "test": "the hostile item is actually rendered (test is not vacuous) on #/",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "hostile HTML shown as text, not parsed, on #/",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "XSS payloads did not execute on #/?q=Evil",
+  "pass": true,
+  "detail": "undefined"
+ },
+ {
+  "test": "no javascript:/data: href or src in the DOM on #/?q=Evil",
+  "pass": true,
+  "detail": "0"
+ },
+ {
+  "test": "the hostile item is actually rendered (test is not vacuous) on #/?q=Evil",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "hostile HTML shown as text, not parsed, on #/?q=Evil",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "XSS payloads did not execute on #/?cat=weather",
+  "pass": true,
+  "detail": "undefined"
+ },
+ {
+  "test": "no javascript:/data: href or src in the DOM on #/?cat=weather",
+  "pass": true,
+  "detail": "0"
+ },
+ {
+  "test": "the hostile item is actually rendered (test is not vacuous) on #/?cat=weather",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "hostile HTML shown as text, not parsed, on #/?cat=weather",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "all target=_blank links have rel=noopener",
+  "pass": true,
+  "detail": "0"
+ },
+ {
+  "test": "article images use referrerpolicy=no-referrer",
+  "pass": true,
+  "detail": "0"
+ },
+ {
+  "test": "no JS exceptions",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "test": "no secret-like strings (tokens/keys) in the repo",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "test": "ingest workflow has no hard-coded secret and uses the built-in GITHUB_TOKEN only",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "data JSON files parse",
+  "pass": true,
+  "detail": "[]"
+ }
+]

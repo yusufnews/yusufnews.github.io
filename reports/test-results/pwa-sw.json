@@ -17,7 +17,7 @@
  {
   "test": "offline reload: app shell and cached news still render",
   "pass": true,
-  "detail": "27 cards online, 27 offline"
+  "detail": "33 cards online, 33 offline"
  },
  {
   "test": "no JS errors",

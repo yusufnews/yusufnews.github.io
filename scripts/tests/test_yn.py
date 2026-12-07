@@ -1,6 +1,7 @@
 import os, sys, json, shutil, tempfile, hashlib, unittest, datetime as dt
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, "scripts")); import yn, ingest
+def tg(t): return "مصدر" + "".join("أبتثجحخدذرزسشصضطظعغفقكلمنهوي"[ord(c)%28] for c in t)
 NOW = dt.datetime(2026, 12, 7, 9, 0, tzinfo=dt.timezone.utc)
 CFG = lambda n: json.load(open(os.path.join(ROOT, "config", n), encoding="utf-8"))
 SRC = [s for s in CFG("sources.json")["sources"] if s.get("enabled")]
@@ -10,10 +11,10 @@ def feed(n, tag, hours_ago_start=1, bad=None):
     items = []
     for i in range(n):
         d = NOW - dt.timedelta(hours=hours_ago_start + i)
-        items.append(f"<item><title>{tag} خبر رقم {i} عن موضوع {i*7}</title><link>https://example.com/{tag}/{i}?utm_source=x</link><pubDate>{rfc(d)}</pubDate><description>وصف {i}</description></item>")
-    if bad == "future": items.append(f"<item><title>future</title><link>https://example.com/{tag}/f</link><pubDate>{rfc(NOW+dt.timedelta(hours=5))}</pubDate></item>")
-    if bad == "nodate": items.append(f"<item><title>nodate</title><link>https://example.com/{tag}/nd</link></item>")
-    if bad == "badlink": items.append(f"<item><title>bl</title><link>javascript:alert(1)</link><pubDate>{rfc(NOW)}</pubDate></item>")
+        items.append(f"<item><title>{tg(tag)} خبر رقم {i} عن موضوع {i*7}</title><link>https://example.com/{tag}/{i}?utm_source=x</link><pubDate>{rfc(d)}</pubDate><description>وصف {i}</description></item>")
+    if bad == "future": items.append(f"<item><title>خبر مستقبلي مزيف</title><link>https://example.com/{tag}/f</link><pubDate>{rfc(NOW+dt.timedelta(hours=5))}</pubDate></item>")
+    if bad == "nodate": items.append(f"<item><title>خبر بلا تاريخ</title><link>https://example.com/{tag}/nd</link></item>")
+    if bad == "badlink": items.append(f"<item><title>خبر برابط سيئ</title><link>javascript:alert(1)</link><pubDate>{rfc(NOW)}</pubDate></item>")
     return ("<?xml version='1.0'?><rss version='2.0'><channel>" + "".join(items) + "</channel></rss>").encode()
 
 def make_fetch(failing=(), broken=(), bad=None):
@@ -49,7 +50,7 @@ class T(unittest.TestCase):
         self.assertEqual(yn.parse_date("Mon, 07 Dec 2026 11:00:00 GMT", "Asia/Riyadh"), dt.datetime(2026,12,7,8,0,tzinfo=dt.timezone.utc))
         for bad in ("", "garbage", "2026-12-07T10:00:00", "32 ديسمبر 2026 10:00 ص", None): self.assertIsNone(yn.parse_date(bad))
     def test_validate(self):
-        base = dict(title="t", url="https://a.com/x", published=NOW.isoformat())
+        base = dict(title="خبر تجريبي طويل", url="https://a.com/x", published=NOW.isoformat())
         self.assertTrue(yn.validate_item(base, NOW, 30)[0])
         self.assertEqual(yn.validate_item({**base, "title": " "}, NOW, 30)[1], "empty_title")
         self.assertEqual(yn.validate_item({**base, "url": "javascript:x"}, NOW, 30)[1], "bad_link")
@@ -78,9 +79,20 @@ class T(unittest.TestCase):
 
 
     # phase 6 taxonomy
-    def test_sixteen_filters_and_seventeen_countries(self):
+    def test_sixteen_filters_and_nineteen_countries(self):
         self.assertEqual(len(CFG("categories.json")["categories"]), 15)   # 15 sections + the "all" option in the UI = 16 choices
-        self.assertEqual(len(CFG("countries.json")["countries"]), 17)
+        self.assertEqual(len(CFG("countries.json")["countries"]), 19)
+    # Classification v2 (context phrases): each rule has a positive and a negative case. Cases are real headlines seen in the 2026-12-07 manual review.
+    def test_classify_context_rules(self):
+        cats = CFG("categories.json")
+        C = lambda t: yn.classify(t, cats, title=t)
+        for t, e in [("لجنة الحكام تصنع جيلا جديدا.. معسكر لتقنية الفيديو", "sports"), ("النحاس يتباين بين شنغهاي ولندن وسط مخاوف الذكاء الاصطناعي", "economy"),
+                     ("وزارة الصحة تحذر من الإفراط في مشروبات الطاقة", "health"), ("إيران تكشف موقف خامنئي من استئناف المفاوضات النووية", "politics"),
+                     ("الإفتاء تستطلع هلال رجب", "misc"), ("«ناسا» تطلق أول طابعة ثلاثية الأبعاد في الفضاء", "science"), ("«الكوكب الأزرق 3»: ديفيد أتنبره", "culture"),
+                     ("زيلينسكي في لندن.. حشد للدعم الدولي وتعزيز للقدرات الجوية", "politics"), ("باكستان: الاستخبارات الهندية متورطة في الهجوم", "security"),
+                     ("«إكس» لمنافسة «يوتيوب» عبر الفيديوهات القصيرة", "tech"), ("أوبك تخفض إنتاج النفط", "energy"), ("أمطار رعدية وانخفاض درجات الحرارة غدا", "weather"),
+                     ("يارا السكري تشوق جمهورها لمسلسل جديد", "culture")]:
+            self.assertEqual(C(t), e, t)
     def test_country_detection(self):
         ct = CFG("countries.json"); D = lambda ti, sm="", sc="INT": yn.detect_countries(ti, sm, sc, ct)
         self.assertEqual(D("السيسي يستقبل وزير الخارجية القطري في القاهرة")[0], "EG")
@@ -125,7 +137,7 @@ class T(unittest.TestCase):
             shutil.rmtree(self.data); os.makedirs(self.data)
             self.assertEqual(self.run_(bad=bad), 0)
             titles = [a["title"] for a in self.articles().values()]
-            self.assertFalse(any(t in ("future", "nodate", "bl") for t in titles), bad)
+            self.assertFalse(any(t in ("خبر مستقبلي مزيف", "خبر بلا تاريخ", "خبر برابط سيئ") for t in titles), bad)
     def test_failed_source_keeps_old_items(self):
         self.run_(); before = self.articles()
         self.assertEqual(self.run_(failing=("okaz",)), 0)
@@ -167,7 +179,7 @@ class T(unittest.TestCase):
         def fetch(url, ua, tries=3):
             if url.endswith("/robots.txt"): raise OSError()
             s = next(s for s in SRC if s["url"] == url)
-            items = "".join(f"<item><title>جديد {s['id']} {i} موضوع طويل {i}</title><link>https://example.com/n/{s['id']}/{i}</link><pubDate>{rfc(later-dt.timedelta(hours=i+1))}</pubDate></item>" for i in range(3))
+            items = "".join(f"<item><title>جديد {tg(s['id'])} {i} موضوع طويل {i}</title><link>https://example.com/n/{s['id']}/{i}</link><pubDate>{rfc(later-dt.timedelta(hours=i+1))}</pubDate></item>" for i in range(3))
             return ("<rss><channel>" + items + "</channel></rss>").encode()
         self.assertEqual(ingest.run(ROOT, self.data, now=later, fetch=fetch, log=self.log.append), 0)
         arts = self.articles(); self.assertTrue(all(a["published"] >= (later - dt.timedelta(days=90)).isoformat() for a in arts.values()))

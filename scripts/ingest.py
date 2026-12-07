@@ -51,11 +51,18 @@ def run(root, data_dir, now=None, fetch=http_fetch, commit=False, log=print):
             except Exception as pe:   # diagnostics only: log size and a short printable head of what the server sent
                 head = re.sub(r"[^\x20-\x7e]", "?", raw[:160].decode("latin-1")) if isinstance(raw, bytes) else "?"
                 log(f"{s['id']:9} parse failure ({type(pe).__name__}) bytes={len(raw) if raw is not None else 0} head={head!r}"); raise
-            if not items: raise ValueError("no_valid_items")
+            lang_rej = sum(v for k, v in rej.items() if k.startswith("lang_"))
+            if not items and lang_rej and lang_rej == sum(rej.values()): rec["all_non_arabic"] = True   # reachable feed, but every item is non-Arabic: not a fetch failure
+            elif not items: raise ValueError("no_valid_items")
             arts, added = yn.merge(arts, items, now_iso)
             rec.update(ok=True, items=len(items), added=added, duplicate=len(items) - added, rejected=rej, last_success=now_iso, consecutive_failures=0)
             total_added += added
+            newest = max(i["published"] for i in items)   # real feed timestamp, never replaced by the fetch time
+            age_h = (now - dt.datetime.fromisoformat(newest.replace("Z", "+00:00"))).total_seconds() / 3600
+            rec.update(newest_item=newest, newest_item_age_h=round(age_h, 1) if age_h is not None else None,
+                       lateness="publisher_late" if (age_h is not None and age_h > settings.get("publisher_late_hours", 12)) else "fresh")
         except Exception as e:
+            rec["lateness"] = "fetch_failed"   # we could not read the feed: says nothing about the publisher
             rec.update(error=type(e).__name__ + (":" + str(e) if isinstance(e, (PermissionError, ValueError)) else (":%s" % getattr(e, "code", "") if getattr(e, "code", None) else "")),
                        consecutive_failures=rec["consecutive_failures"] + 1)
         rec["ms"] = int((time.time() - t0) * 1000)
@@ -65,17 +72,32 @@ def run(root, data_dir, now=None, fetch=http_fetch, commit=False, log=print):
         if not s.get("enabled"):
             prev = old_status.get("sources", {}).get(s["id"], {})
             st_out[s["id"]] = {**prev, "ok": False, "disabled": True, "reason": s.get("status", "disabled"), "items": 0, "added": 0}
+    # Arabic-only gate on everything already stored (Yusuf 2026-12-07): non-Arabic items leave the data set; counted, never hidden by CSS
+    lang_drop = {}
+    for i, a in list(arts.items()):
+        ok_l, why_l = yn.arabic_check(a.get("title"), a.get("summary"))
+        if not ok_l: lang_drop[i] = (why_l, a["source"]); del arts[i]
+    # Same source publishing one article under two URLs (e.g. en.annahar.com vs www.annahar.com): keep one, prefer the non-"en." host
+    same_src_dup = {}; seen_t = {}
+    for i, a in sorted(arts.items(), key=lambda kv: (kv[1]["url"].startswith("https://en."), kv[1]["url"])):
+        key = (a["source"], yn.norm(a["title"]).strip())
+        if key in seen_t: same_src_dup[a["source"]] = same_src_dup.get(a["source"], 0) + 1; del arts[i]
+        else: seen_t[key] = i
+    lang_new = {}
+    for r_id, r in st_out.items():
+        for k, v in (r.get("rejected") or {}).items():
+            if k.startswith("lang_"): lang_new[r_id] = lang_new.get(r_id, 0) + v
     merged_total = len(arts)
     for a in arts.values(): yn.enrich(a, bysrc.get(a["source"]), cats, ctab)   # re-apply taxonomy to every stored item
     arts, pruned = yn.prune(arts, now, settings["retention_days"])
-    pruned_ids = {i for i in old if i not in arts}
+    pruned_ids = {i for i in old if i not in arts}   # includes the language drops, which are intentional
     groups = yn.group_recent(arts)
     fails = yn.gate(old, arts, statuses, len(enabled), settings, pruned_ids)
     if fails:
         log("GATE FAILED, data untouched: " + "; ".join(fails)); return 2
     ok_n = sum(1 for r in statuses if r["ok"])
     status = {"generated": now_iso, "last_success_run": now_iso, "sources_enabled": len(enabled), "sources_ok": ok_n,
-              "sources": st_out, "recent_runs": ([{"at": now_iso, "ok_sources": ok_n, "of": len(enabled), "added": total_added, "total": len(arts)}] + old_status.get("recent_runs", []))[:20]}
+              "sources": st_out, "same_source_duplicates_removed": same_src_dup, "language_filter": {"rule": "arabic_only", "replacement": {"same_event": 0, "alternative_item": len(lang_drop) + sum(lang_new.values()), "note": "same-event matching needs translation/external service (not used); excluded slots are refilled by the next Arabic items"}, "excluded_new_this_run": sum(lang_new.values()), "by_source_new": lang_new, "removed_existing": len(lang_drop), "removed_existing_by_source": {k: sum(1 for v in lang_drop.values() if v[1] == k) for k in {v[1] for v in lang_drop.values()}}, "removed_existing_by_reason": {k: sum(1 for v in lang_drop.values() if v[0] == k) for k in {v[0] for v in lang_drop.values()}}}, "recent_runs": ([{"at": now_iso, "ok_sources": ok_n, "of": len(enabled), "added": total_added, "total": len(arts)}] + old_status.get("recent_runs", []))[:20]}
     files = yn.build_files(arts, sources, cats, settings, status, now, ctab)
     staging = data_dir.rstrip("/") + ".staging"
     if os.path.exists(staging): shutil.rmtree(staging)

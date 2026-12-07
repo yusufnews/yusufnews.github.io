@@ -56,9 +56,18 @@ def _wre(k): return re.compile(r"(?<![a-z0-9])" + re.escape(k) + r"(?![a-z0-9])"
 def _hit(k, hay):
     """k and hay are already normalized. ASCII keywords match whole words; Arabic ones match as substrings."""
     if k.isascii(): return _wre(k).search(hay) is not None
-    return k in hay
+    if " " in k: return k in hay
+    return _are(k).search(hay) is not None   # single Arabic word: token match with clitic prefix/suffix (not a bare substring: 'اكس' in 'باكستان', 'ايفون' in 'تايفون')
+
+@functools.lru_cache(maxsize=None)
+def _are(k):
+    pre = "|".join(sorted((p for p in _PRE if p), key=len, reverse=True)); suf = "|".join(sorted((x for x in _SUF if x), key=len, reverse=True))
+    return re.compile(r"(?<![\u0600-\u06FF])(?:(?:" + pre + r")?)" + re.escape(k) + r"(?:(?:" + suf + r")?)(?![\u0600-\u06FF])")
 
 def classify(text, cats, title=None):
+    return classify_scored(text, cats, title)[0]
+
+def classify_scored(text, cats, title=None):
     """Score-based: a keyword in the title counts 3, in the snippet 1; a category needs score >= 3
     (one title hit or three snippet hits) so a stray word in a summary cannot decide the section.
     Ties go to the earlier category in order_for_matching. Nothing reaching the threshold -> fallback category."""
@@ -66,11 +75,14 @@ def classify(text, cats, title=None):
     by = {c["id"]: c for c in cats["categories"]}
     best, best_s = cats.get("fallback", "misc"), 2
     for cid in cats["order_for_matching"]:
-        kws = by[cid].get("kw", [])
+        c = by[cid]
+        if any(_hit(n, title_low) for n in c.get("neg", [])): continue      # a context phrase that rules this category out (e.g. 'مشروبات الطاقة' is not energy)
+        kws = c.get("kw", [])
         score = 3 * sum(1 for k in kws if _hit(k, title_low))
         if title is not None: score += sum(1 for k in kws if _hit(k, low) and not _hit(k, title_low))
+        score += 6 * sum(1 for k in c.get("strong", []) if _hit(k, title_low))   # whole phrases/terms that decide the section by themselves
         if score > best_s: best, best_s = cid, score
-    return best
+    return best, best_s
 
 _PRE = {"", "ال", "و", "ب", "ل", "ف", "ك", "وال", "بال", "لل", "فال", "كال", "ول", "وب", "في", "من"}
 _SUF = {"", "ي", "يه", "ين", "ون", "ه", "ها", "ات", "ان", "ا", "يا"}
@@ -123,10 +135,31 @@ def content_signals(url, title, tags, media_types, src):
     vid = any(m.startswith("video/") or m == "video" for m in (media_types or [])) or any(sg in _VID for sg in segs)
     return (ct or ["regular"]), bool(vid)
 
+_URLSEC = None
+def url_section(url, source):
+    """Publisher's own section from the URL path (config/url_sections.json), or None. Ignored when the file is absent."""
+    global _URLSEC
+    if _URLSEC is None:
+        try: _URLSEC = json.load(open(os.path.join(os.path.dirname(__file__), "..", "config", "url_sections.json"), encoding="utf-8"))
+        except Exception: _URLSEC = {}
+    m = _URLSEC.get(source) if _URLSEC.get("_enabled") else None
+    if not m: return None
+    from urllib.parse import urlsplit, unquote
+    seg = [x for x in unquote(urlsplit(url).path).split("/") if x]
+    return m.get(seg[0]) if seg else None
+
+URL_CONFLICT_SCORE = 6   # content evidence this strong (a 'strong' phrase, or two title keywords) outranks the publisher's URL section
+def trusted_category(a, cats):
+    """Keyword category, overridden by the publisher's URL section only when the content does not strongly contradict it."""
+    k, sc = classify_scored(a["title"] + " " + (a.get("summary") or ""), cats, title=a["title"])
+    u = url_section(a.get("url", ""), a.get("source", ""))
+    if u and not (k != u and k != cats.get("fallback", "misc") and sc >= URL_CONFLICT_SCORE): return u
+    return k
+
 def enrich(a, src, cats, ctab):
     """Derived fields from stored article fields + source config. Pure and repeatable, so taxonomy changes re-apply to old items."""
     force = src.get("force_category") if src else None
-    c = force or classify(a["title"] + " " + (a.get("summary") or ""), cats, title=a["title"])
+    c = force or trusted_category(a, cats)
     if c == cats.get("fallback", "misc") and src and src.get("default_category"): c = src["default_category"]
     a["category"] = c
     a["ctry"] = detect_countries(a["title"], a.get("summary") or "", a.get("country", ""), ctab)
@@ -137,6 +170,28 @@ def enrich(a, src, cats, ctab):
     elif src and src.get("official") and "official" not in a["ct"]:
         a["ct"] = [x for x in a["ct"] if x != "regular"] + ["official"]
     return a
+
+# ---- Arabic-only gate (Yusuf 2026-12-07 20:24). Script-based detection on the ACTUAL title and summary, never on source/country labels.
+_AR = re.compile(r"[\u0621-\u063A\u0641-\u064A\u0671-\u06D3]")           # Arabic-script letters (no digits/diacritics)
+_NON_AR_SCRIPT = re.compile(r"[\u067E\u0686\u0698\u06AF\u06A9\u06CC\u0679\u0688\u0691\u06BA\u06D2\u06BE]")   # Persian/Urdu-only letters: pe che zhe gaf keheh farsi-yeh ttheh ddal rreh noon-ghunna yeh-barree heh-doachashmee
+_LAT = re.compile(r"[A-Za-z\u00C0-\u024F]")
+_OTHER = re.compile(r"[\u0400-\u04FF\u0370-\u03FF\u0590-\u05FF\u0900-\u0DFF\u0E00-\u0E7F\u3040-\u30FF\u4E00-\u9FFF\uAC00-\uD7AF]")
+_URL = re.compile(r"https?://\S+|www\.\S+")
+def arabic_check(title, summary=""):
+    """Returns (ok, reason). Title must be Arabic; summary (if any) must not be mostly foreign. Mixed text with a foreign main part is rejected.
+    Brand names/acronyms in Latin letters inside an Arabic sentence are fine (ratio rule)."""
+    def stats(t):
+        t = _URL.sub(" ", t or ""); ar = len(_AR.findall(t)); la = len(_LAT.findall(t)); ot = len(_OTHER.findall(t)); fa = len(_NON_AR_SCRIPT.findall(t))
+        return ar, la, ot, fa
+    ar, la, ot, fa = stats(title)
+    if ar < 6: return False, "title_not_arabic"
+    if ot: return False, "title_other_script"
+    if fa >= 2: return False, "title_persian_urdu"
+    if ar < 0.7 * (ar + la): return False, "title_mixed_foreign"
+    if summary:
+        ar2, la2, ot2, fa2 = stats(summary)
+        if ar2 + la2 + ot2 >= 25 and (ot2 or fa2 >= 3 or ar2 < 0.6 * (ar2 + la2)): return False, "summary_not_arabic"
+    return True, ""
 
 def validate_item(a, now, max_age_days):
     """Returns (ok, reason)."""
@@ -149,6 +204,8 @@ def validate_item(a, now, max_age_days):
     if d is None: return False, "bad_date"
     if d > now + dt.timedelta(hours=1): return False, "future_date"
     if d < now - dt.timedelta(days=max_age_days): return False, "too_old"
+    ok, why = arabic_check(a.get("title"), a.get("summary"))
+    if not ok: return False, "lang_" + why
     return True, ""
 
 def trim_xml(b):
@@ -250,7 +307,7 @@ def build_files(arts, sources, cats, settings, status, now, ctab):
     f["sources.json"] = dumps({"sources": {s["id"]: {k: s[k] for k in SRC_KEYS if k in s} for s in sources}})
     f["categories.json"] = dumps({"categories": [{k: c[k] for k in ("id", "ar", "en")} for c in cats["categories"]]})
     f["countries.json"] = dumps({"countries": [{k: c[k] for k in ("id", "ar", "en")} for c in ctab["countries"]]})
-    f["settings.json"] = dumps({k: settings[k] for k in ("schema_version", "retention_days", "latest_size", "feed_size", "search_days")})
+    f["settings.json"] = dumps({k: settings[k] for k in ("schema_version", "retention_days", "latest_size", "feed_size", "search_days", "search_max_items")})
     gr = {}
     for a in srt:
         if a.get("group"): gr.setdefault(a["group"], []).append(a)
@@ -263,9 +320,12 @@ def build_files(arts, sources, cats, settings, status, now, ctab):
     byday = {}
     for a in srt: byday.setdefault(a["published"][:10], []).append(a)
     for d, l in byday.items(): f[f"days/{d}.json"] = dumps({"date": d, "articles": l})
+    # Option B (approved 2026-12-07): the index holds only the newest items, bounded by days AND count; older news is searched through the per-day files on demand.
     cut = (now - dt.timedelta(days=settings["search_days"])).isoformat()
     keep = ("id", "title", "url", "source", "published", "country", "ctry", "category", "lang", "image", "group", "ct", "v")
-    f["search/index.json"] = dumps({"articles": [{**{k: a[k] for k in keep if k in a}, **({"summary": a["summary"][:140]} if a.get("summary") else {})} for a in srt if a["published"] >= cut]})
+    rec = [a for a in srt if a["published"] >= cut][:settings.get("search_max_items", 10**9)]
+    frm = rec[-1]["published"] if rec else cut
+    f["search/index.json"] = dumps({"from": frm, "articles": [{**{k: a[k] for k in keep if k in a}, **({"summary": a["summary"][:140]} if a.get("summary") else {})} for a in rec]})
     # real aggregate numbers for the dashboard (computed here, never typed in)
     h24 = (now - dt.timedelta(hours=24)).isoformat()
     f["stats.json"] = dumps({"generated": now.isoformat(), "total": len(srt), "last24h": sum(1 for a in srt if a["published"] >= h24),

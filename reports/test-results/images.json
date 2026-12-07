@@ -2,17 +2,17 @@
  {
   "test": "desktop 1366 #/: images loaded, none broken or overflowing",
   "pass": true,
-  "detail": "5 images, broken=0 [], still loading=0, overflow=0"
+  "detail": "26 images, broken=0 [], still loading=0, overflow=0"
  },
  {
   "test": "desktop 1366 #/?cat=sports: images loaded, none broken or overflowing",
   "pass": true,
-  "detail": "6 images, broken=0 [], still loading=0, overflow=0"
+  "detail": "19 images, broken=0 [], still loading=0, overflow=0"
  },
  {
   "test": "desktop 1366 #/?ctry=EG: images loaded, none broken or overflowing",
   "pass": true,
-  "detail": "25 images, broken=0 [], still loading=0, overflow=0"
+  "detail": "17 images, broken=0 [], still loading=0, overflow=0"
  },
  {
   "test": "desktop 1366 #/sources: images loaded, none broken or overflowing",
@@ -27,7 +27,7 @@
  {
   "test": "desktop 1366 #/?lang=fr: images loaded, none broken or overflowing",
   "pass": true,
-  "detail": "25 images, broken=0 [], still loading=0, overflow=0"
+  "detail": "1 images, broken=0 [], still loading=0, overflow=0"
  },
  {
   "test": "desktop 1366: no JS errors",
@@ -37,17 +37,17 @@
  {
   "test": "mobile 412 #/: images loaded, none broken or overflowing",
   "pass": true,
-  "detail": "5 images, broken=0 [], still loading=1, overflow=0"
+  "detail": "31 images, broken=0 [], still loading=18, overflow=0"
  },
  {
   "test": "mobile 412 #/?cat=sports: images loaded, none broken or overflowing",
   "pass": true,
-  "detail": "6 images, broken=0 [], still loading=4, overflow=0"
+  "detail": "21 images, broken=0 [], still loading=10, overflow=0"
  },
  {
   "test": "mobile 412 #/?ctry=EG: images loaded, none broken or overflowing",
   "pass": true,
-  "detail": "25 images, broken=0 [], still loading=13, overflow=0"
+  "detail": "20 images, broken=0 [], still loading=8, overflow=0"
  },
  {
   "test": "mobile 412 #/sources: images loaded, none broken or overflowing",
@@ -62,7 +62,7 @@
  {
   "test": "mobile 412 #/?lang=fr: images loaded, none broken or overflowing",
   "pass": true,
-  "detail": "25 images, broken=0 [], still loading=13, overflow=0"
+  "detail": "1 images, broken=0 [], still loading=0, overflow=0"
  },
  {
   "test": "mobile 412: no JS errors",
@@ -72,17 +72,17 @@
  {
   "test": "small 320 #/: images loaded, none broken or overflowing",
   "pass": true,
-  "detail": "5 images, broken=0 [], still loading=1, overflow=0"
+  "detail": "31 images, broken=0 [], still loading=19, overflow=0"
  },
  {
   "test": "small 320 #/?cat=sports: images loaded, none broken or overflowing",
   "pass": true,
-  "detail": "6 images, broken=0 [], still loading=4, overflow=0"
+  "detail": "21 images, broken=0 [], still loading=10, overflow=0"
  },
  {
   "test": "small 320 #/?ctry=EG: images loaded, none broken or overflowing",
   "pass": true,
-  "detail": "25 images, broken=0 [], still loading=13, overflow=0"
+  "detail": "21 images, broken=0 [], still loading=9, overflow=0"
  },
  {
   "test": "small 320 #/sources: images loaded, none broken or overflowing",
@@ -97,7 +97,7 @@
  {
   "test": "small 320 #/?lang=fr: images loaded, none broken or overflowing",
   "pass": true,
-  "detail": "25 images, broken=0 [], still loading=14, overflow=0"
+  "detail": "1 images, broken=0 [], still loading=0, overflow=0"
  },
  {
   "test": "small 320: no JS errors",

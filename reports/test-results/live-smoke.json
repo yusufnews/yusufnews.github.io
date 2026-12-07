@@ -1,0 +1,132 @@
+[
+ {
+  "test": "[desktop] home renders cards",
+  "pass": true,
+  "detail": "27"
+ },
+ {
+  "test": "[desktop] stats strip shows data",
+  "pass": true,
+  "detail": "1,283 | \u0625\u062c\u0645\u0627\u0644\u064a \u0627\u0644\u0623\u062e\u0628\u0627\u0631 | 27/29 | \u0627\u0644\u0645\u0635\u0627\u062f\u0631 \u0627\u0644\u0646\u0634\u0637\u0629 | 719 | \u0622\u062e\u0631 24 \u0633\u0627\u0639\u0629 | 15/15 | \u0627\u0644\u062a\u0635\u0646\u064a\u0641\u0627\u062a | 14 | \u0627\u0644\u062f\u0648\u0644 \u0627\u0644\u0645\u063a\u0637\u0627\u0629 | \u0642\u0628\u0644 \u062f\u0642\u064a\u0642\u062a"
+ },
+ {
+  "test": "[desktop] 16 category nav items",
+  "pass": true,
+  "detail": "16"
+ },
+ {
+  "test": "[desktop] category sports",
+  "pass": true,
+  "detail": "24 cards"
+ },
+ {
+  "test": "[desktop] French filter",
+  "pass": true,
+  "detail": "24 cards"
+ },
+ {
+  "test": "[desktop] country SA",
+  "pass": true,
+  "detail": "24 cards"
+ },
+ {
+  "test": "[desktop] 24h + relevance sort",
+  "pass": true,
+  "detail": "24 cards"
+ },
+ {
+  "test": "[desktop] official sources",
+  "pass": true,
+  "detail": "24 cards"
+ },
+ {
+  "test": "[desktop] sources page",
+  "pass": true,
+  "detail": "0 cards"
+ },
+ {
+  "test": "[desktop] about page",
+  "pass": true,
+  "detail": "0 cards"
+ },
+ {
+  "test": "[desktop] service worker registered",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "[desktop] no broken images after scroll",
+  "pass": true,
+  "detail": "0"
+ },
+ {
+  "test": "[desktop] no JS errors",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "test": "[mobile 412] home renders cards",
+  "pass": true,
+  "detail": "27"
+ },
+ {
+  "test": "[mobile 412] stats strip shows data",
+  "pass": true,
+  "detail": "1,283 | \u0625\u062c\u0645\u0627\u0644\u064a \u0627\u0644\u0623\u062e\u0628\u0627\u0631 | 27/29 | \u0627\u0644\u0645\u0635\u0627\u062f\u0631 \u0627\u0644\u0646\u0634\u0637\u0629 | 719 | \u0622\u062e\u0631 24 \u0633\u0627\u0639\u0629 | 15/15 | \u0627\u0644\u062a\u0635\u0646\u064a\u0641\u0627\u062a | 14 | \u0627\u0644\u062f\u0648\u0644 \u0627\u0644\u0645\u063a\u0637\u0627\u0629 | \u0642\u0628\u0644 \u062f\u0642\u064a\u0642\u062a"
+ },
+ {
+  "test": "[mobile 412] 16 category nav items",
+  "pass": true,
+  "detail": "16"
+ },
+ {
+  "test": "[mobile 412] category sports",
+  "pass": true,
+  "detail": "24 cards"
+ },
+ {
+  "test": "[mobile 412] French filter",
+  "pass": true,
+  "detail": "24 cards"
+ },
+ {
+  "test": "[mobile 412] country SA",
+  "pass": true,
+  "detail": "24 cards"
+ },
+ {
+  "test": "[mobile 412] 24h + relevance sort",
+  "pass": true,
+  "detail": "24 cards"
+ },
+ {
+  "test": "[mobile 412] official sources",
+  "pass": true,
+  "detail": "24 cards"
+ },
+ {
+  "test": "[mobile 412] sources page",
+  "pass": true,
+  "detail": "0 cards"
+ },
+ {
+  "test": "[mobile 412] about page",
+  "pass": true,
+  "detail": "0 cards"
+ },
+ {
+  "test": "[mobile 412] service worker registered",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "[mobile 412] no broken images after scroll",
+  "pass": true,
+  "detail": "0"
+ },
+ {
+  "test": "[mobile 412] no JS errors",
+  "pass": true,
+  "detail": "[]"
+ }
+]

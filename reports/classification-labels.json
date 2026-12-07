@@ -1,0 +1,1082 @@
+[
+ {
+  "id": "7e96b5d293a5",
+  "title": "\"المرور\" يحذر من السرعات الزائدة منعا للحوادث بعد هطول الأمطار على الطرق",
+  "truth": "accidents",
+  "old": "weather",
+  "new": "weather",
+  "stored": "weather",
+  "source": "youm7_reports"
+ },
+ {
+  "id": "ba19b057b440",
+  "title": "أهالي «أحد رفيدة» يواسون أسرة الشقيقات الثلاث ضحايا منحدر «نهران»",
+  "truth": "accidents",
+  "old": "accidents",
+  "new": "accidents",
+  "stored": "accidents",
+  "source": "okaz"
+ },
+ {
+  "id": "e9e5dda21e74",
+  "title": "نائب أمير جازان يطلع على برامج ومبادرات جامعة جازان التطويرية",
+  "truth": "misc",
+  "old": "education",
+  "new": "education",
+  "stored": "education",
+  "source": "ajel"
+ },
+ {
+  "id": "555366e82584",
+  "title": "مستشارة قانونية: التصفية إحدى خطوات الإفلاس حال عجز المنشأة عن مواصلة نشاطها",
+  "truth": "business",
+  "old": "business",
+  "new": "business",
+  "stored": "business",
+  "source": "ajel"
+ },
+ {
+  "id": "b999f37ff120",
+  "title": "الطاقة السورية تكشف عن خطط لإنهاء أزمات الكهرباء بحلول 2030",
+  "truth": "energy",
+  "old": "energy",
+  "new": "energy",
+  "stored": "energy",
+  "source": "syriatv"
+ },
+ {
+  "id": "de4f2b83604f",
+  "title": "عميد ألسن الغردقة يعقد لقاءً حواريًا موسعًا لبحث مشكلات الطلاب وذوي الهمم",
+  "truth": "education",
+  "old": "education",
+  "new": "education",
+  "stored": "education",
+  "source": "elaosboa"
+ },
+ {
+  "id": "bc2903202a9c",
+  "title": "«مونديال الناشئين»: ركلات الترجيح تؤهل إيطاليا على حساب البرازيل",
+  "truth": "sports",
+  "old": "sports",
+  "new": "sports",
+  "stored": "sports",
+  "source": "aawsat"
+ },
+ {
+  "id": "860136ac4c77",
+  "title": "رسميا.. أسعار البنزين والسولار اليوم الإثنين 7-12-2026 في مصر",
+  "truth": "energy",
+  "old": "economy",
+  "new": "economy",
+  "stored": "economy",
+  "source": "almasry"
+ },
+ {
+  "id": "6d675dd1bd09",
+  "title": "«رفائيل» الإسرائيلية و«سنتوم» الهندية تؤسسان مشروعاً لتصنيع أنظمة دفاعية",
+  "truth": "business",
+  "old": "business",
+  "new": "business",
+  "stored": "business",
+  "source": "aawsat"
+ },
+ {
+  "id": "c629107f1e29",
+  "title": "تكثيف إجراءات الوقاية من الأمراض الحيوانية في سيدي بوزيد",
+  "truth": "health",
+  "old": "health",
+  "new": "health",
+  "stored": "health",
+  "source": "mosaique"
+ },
+ {
+  "id": "f756b8c344e3",
+  "title": "على رغم الابتسامات المتبادلة... ترمب وبوتين وشي ألد الخصوم",
+  "truth": "politics",
+  "old": "politics",
+  "new": "politics",
+  "stored": "politics",
+  "source": "independentarabia"
+ },
+ {
+  "id": "dadd9aa16476",
+  "title": "كسوف القرن 2027 يقترب من مصر.. 6 دقائق من الظلام وظاهرة فلكية لن تتكرر قبل عام 2114",
+  "truth": "science",
+  "old": "science",
+  "new": "science",
+  "stored": "science",
+  "source": "elaosboa"
+ },
+ {
+  "id": "5cac2aec72c2",
+  "title": "«الاستثمارات العامة» يطلق شركة عالمية للموانئ والخدمات اللوجستية",
+  "truth": "business",
+  "old": "business",
+  "new": "business",
+  "stored": "business",
+  "source": "okaz"
+ },
+ {
+  "id": "fefe5c04eaad",
+  "title": "السجن 12 عاما للاجئ سوري في هولندا.. ما التهم الموجهة إليه؟",
+  "truth": "accidents",
+  "old": "weather",
+  "new": "weather",
+  "stored": "weather",
+  "source": "syriatv"
+ },
+ {
+  "id": "a798472f921e",
+  "title": "تأجيل محاكمة 50 متهما بقضية خلية الهيكل الإداري لجلسة 8 ديسمبر",
+  "truth": "accidents",
+  "old": "misc",
+  "new": "misc",
+  "stored": "accidents",
+  "source": "youm7_accidents"
+ },
+ {
+  "id": "40304499bb29",
+  "title": "نيجيريا تُعلن خلوّها من فيروس 'إيبولا'",
+  "truth": "health",
+  "old": "health",
+  "new": "health",
+  "stored": "health",
+  "source": "mosaique"
+ },
+ {
+  "id": "cdc26a3d2901",
+  "title": "مدير «سي آي إيه»: إيران ستفقد كل إيراداتها النفطية بحلول نهاية العام",
+  "truth": "politics",
+  "old": "energy",
+  "new": "energy",
+  "stored": "energy",
+  "source": "aawsat"
+ },
+ {
+  "id": "63949b749119",
+  "title": "جنايات مستأنف بنها تؤيد إعدام ربة منزل قتلت زوجها وابن شقيقه فى كفر شكر",
+  "truth": "accidents",
+  "old": "misc",
+  "new": "misc",
+  "stored": "accidents",
+  "source": "youm7_accidents"
+ },
+ {
+  "id": "fc6b3af6a0a0",
+  "title": "سورية: ذوو الضحايا يطالبون بمحاسبة مرتكبي المجازر في عهد نظام الأسد",
+  "truth": "politics",
+  "old": "accidents",
+  "new": "accidents",
+  "stored": "accidents",
+  "source": "alaraby"
+ },
+ {
+  "id": "de67e15cb61b",
+  "title": "الجزائر تؤكد إرادتها لتعزيز الشراكة مع مملكة ليسوتو",
+  "truth": "politics",
+  "old": "business",
+  "new": "business",
+  "stored": "business",
+  "source": "ennahar"
+ },
+ {
+  "id": "68f4d313834a",
+  "title": "الجيش السوداني يدفع بتعزيزات إلى القضارف والفشقة",
+  "truth": "security",
+  "old": "security",
+  "new": "security",
+  "stored": "security",
+  "source": "aawsat"
+ },
+ {
+  "id": "057fa79bc037",
+  "title": "ترامب يطلب الخفض والأسواق تترقب الرفع.. معضلة الفائدة تتجدد",
+  "truth": "economy",
+  "old": "economy",
+  "new": "economy",
+  "stored": "economy",
+  "source": "sky"
+ },
+ {
+  "id": "44237e79dfd3",
+  "title": "توقعات بـ20 ساعة تغذية في حلب.. سوريا وتركيا تدشنان مشروع الربط الكهربائي",
+  "truth": "energy",
+  "old": "business",
+  "new": "business",
+  "stored": "business",
+  "source": "syriatv"
+ },
+ {
+  "id": "bbc775d60086",
+  "title": "رئيس «أنثروبيك»: لا ينبغي لواشنطن وقف تطوير الذكاء الاصطناعي من جانب واحد",
+  "truth": "ai",
+  "old": "ai",
+  "new": "ai",
+  "stored": "ai",
+  "source": "aawsat"
+ },
+ {
+  "id": "85ea45d65b10",
+  "title": "إنهاء خدمة رافضي الانتقال إلى «الصحة القابضة» بعد 6 أشهر",
+  "truth": "misc",
+  "old": "health",
+  "new": "health",
+  "stored": "health",
+  "source": "okaz"
+ },
+ {
+  "id": "de5037eee3f9",
+  "title": "هل تنجح بيروت ودمشق في تأسيس علاقة متكافئة؟",
+  "truth": "politics",
+  "old": "politics",
+  "new": "misc",
+  "stored": "misc",
+  "source": "annahar"
+ },
+ {
+  "id": "c87fc99a85ac",
+  "title": "الملك تشارلز والملكة كاميلا يكشفان عن بطاقة عيد الميلاد لعام 2026",
+  "truth": "misc",
+  "old": "energy",
+  "new": "energy",
+  "stored": "energy",
+  "source": "aawsat"
+ },
+ {
+  "id": "2311148949f3",
+  "title": "اليمن يشكل وحدة لمتابعة إجراءات تصنيف الحوثيين منظمة إرهابية",
+  "truth": "politics",
+  "old": "security",
+  "new": "security",
+  "stored": "security",
+  "source": "elaosboa"
+ },
+ {
+  "id": "1534e5510136",
+  "title": "«إكس» لمنافسة «يوتيوب» و«إنستغرام» عبر «الفيديوهات القصيرة»",
+  "truth": "tech",
+  "old": "tech",
+  "new": "tech",
+  "stored": "tech",
+  "source": "aawsat"
+ },
+ {
+  "id": "9a972a467be0",
+  "title": "«البوندسليغا»: دورتموند يحسم «ديربي الرور» بأرض شالكه ويستعيد الصدارة",
+  "truth": "sports",
+  "old": "sports",
+  "new": "sports",
+  "stored": "sports",
+  "source": "aawsat"
+ },
+ {
+  "id": "25916a1d5aa5",
+  "title": "كيف أصبحت تركيا من أبرز مصنعي المسيرات في العالم؟",
+  "truth": "security",
+  "old": "security",
+  "new": "security",
+  "stored": "security",
+  "source": "bbcar"
+ },
+ {
+  "id": "42a82f34e460",
+  "title": "وزير المالية: إعادة هيكلة المصارف والدين العام مساران متلازمان لتعافي لبنان",
+  "truth": "economy",
+  "old": "politics",
+  "new": "politics",
+  "stored": "politics",
+  "source": "aawsat"
+ },
+ {
+  "id": "de6c66349f6f",
+  "title": "\"يوم قيامة الإنترنت\": سيناريو يرعب \"وادي السيليكون\"",
+  "truth": "tech",
+  "old": "tech",
+  "new": "tech",
+  "stored": "tech",
+  "source": "independentarabia"
+ },
+ {
+  "id": "31ead4d35eeb",
+  "title": "بالفيديو.. إنجاز تاريخي.. مركبة فضاء صينية تأخذ عينة من كويك",
+  "truth": "science",
+  "old": "science",
+  "new": "science",
+  "stored": "science",
+  "source": "sky"
+ },
+ {
+  "id": "fb0625457a24",
+  "title": "رحيل هاني مهنا، الموسيقار الذي جدّد صوت الطرب الشرقي",
+  "truth": "culture",
+  "old": "culture",
+  "new": "culture",
+  "stored": "culture",
+  "source": "bbcar"
+ },
+ {
+  "id": "bd755cefb448",
+  "title": "هجمات الفجيرة تعيد مخاطر الشحن إلى سوق النفط",
+  "truth": "energy",
+  "old": "energy",
+  "new": "energy",
+  "stored": "energy",
+  "source": "alaraby"
+ },
+ {
+  "id": "7ac51a4f73d1",
+  "title": "البت في استئناف مانشستر سيتي ضد إدانته بمخالفات مالية العام المقبل",
+  "truth": "sports",
+  "old": "sports",
+  "new": "sports",
+  "stored": "sports",
+  "source": "aawsat"
+ },
+ {
+  "id": "e8e0e8a8b789",
+  "title": "ترامب يمنح بوتين غطاءً للضغط على أوكرانيا والأوروبيين",
+  "truth": "politics",
+  "old": "politics",
+  "new": "politics",
+  "stored": "politics",
+  "source": "alaraby"
+ },
+ {
+  "id": "32953d64735c",
+  "title": "أرقام الإنقاذ.. المرور تخصص خطوطًا للإبلاغ عن الحوادث والأعطال بسبب الأمطار",
+  "truth": "accidents",
+  "old": "weather",
+  "new": "weather",
+  "stored": "weather",
+  "source": "youm7"
+ },
+ {
+  "id": "d4ed0c0082e3",
+  "title": "رئيس \"أنثروبيك\" يدعو إلى تعليق عالمي لتطوير الذكاء الاصطناعي شرط أن يشمل الصين",
+  "truth": "ai",
+  "old": "ai",
+  "new": "ai",
+  "stored": "ai",
+  "source": "france24ar"
+ },
+ {
+  "id": "19f987283773",
+  "title": "الحوثيون يستهدفون برج الفيصلية ومحطة كهرباء في السعودية وسط تصاعد المواجهات",
+  "truth": "security",
+  "old": "sports",
+  "new": "security",
+  "stored": "security",
+  "source": "bbcar"
+ },
+ {
+  "id": "4857816d9def",
+  "title": "وفاة الموسيقار المصري هاني مهنا بعد صراع مع المرض",
+  "truth": "culture",
+  "old": "culture",
+  "new": "culture",
+  "stored": "culture",
+  "source": "okaz"
+ },
+ {
+  "id": "4eea0a5568b2",
+  "title": "امتحانات الصف الثاني الثانوي بالبكالوريا 2027.. 10 معلومات عن المواد والمسارات والدرجات والرسوم",
+  "truth": "education",
+  "old": "education",
+  "new": "education",
+  "stored": "education",
+  "source": "elaosboa"
+ },
+ {
+  "id": "e57d7760d392",
+  "title": "أزمة الوقود تثقل كاهل مواطني كردستان على أبواب شتاء قارس",
+  "truth": "energy",
+  "old": "energy",
+  "new": "energy",
+  "stored": "energy",
+  "source": "aawsat"
+ },
+ {
+  "id": "8f51a270eb5a",
+  "title": "الاحتلال يخطر بهدم منزلين في برقا ويعتقل شاباً شرق رام الله",
+  "truth": "security",
+  "old": "politics",
+  "new": "politics",
+  "stored": "politics",
+  "source": "alquds"
+ },
+ {
+  "id": "4732d00381e6",
+  "title": "المغرب: وفاة لاعب دولي تشادي إثر أزمة قلبية",
+  "truth": "sports",
+  "old": "sports",
+  "new": "sports",
+  "stored": "sports",
+  "source": "mosaique"
+ },
+ {
+  "id": "2d221d29130a",
+  "title": "جامعة سوسة توقّع اتفاقية تعاون أكاديمي وعلمي مع جامعة أمريكية",
+  "truth": "education",
+  "old": "education",
+  "new": "education",
+  "stored": "education",
+  "source": "mosaique"
+ },
+ {
+  "id": "159d6e60898a",
+  "title": "69% من المؤسسات الصناعية في تونس تصطدم بعراقيل الإنتاج والتسويق",
+  "truth": "economy",
+  "old": "economy",
+  "new": "economy",
+  "stored": "economy",
+  "source": "mosaique"
+ },
+ {
+  "id": "32d377ef843d",
+  "title": "هل يوفر النظام النباتي الحماية من السكري وأمراض القلب؟",
+  "truth": "health",
+  "old": "health",
+  "new": "health",
+  "stored": "health",
+  "source": "aawsat"
+ },
+ {
+  "id": "803f34f0b5a6",
+  "title": "التحالف يحبط مسيّرات حوثية ويصعّد استهداف قدرات الجماعة",
+  "truth": "security",
+  "old": "security",
+  "new": "security",
+  "stored": "security",
+  "source": "aawsat"
+ },
+ {
+  "id": "73a3775714db",
+  "title": "كيف تحمي نفسك من تقلبات السكر صباحاً؟ 7 نصائح من خبراء التغذية",
+  "truth": "health",
+  "old": "health",
+  "new": "misc",
+  "stored": "misc",
+  "source": "okaz"
+ },
+ {
+  "id": "d4099da459ac",
+  "title": "تطبيق Gemini قد يعرض المحادثات دون إنترنت والردود في فقاعات عائمة",
+  "truth": "tech",
+  "old": "tech",
+  "new": "ai",
+  "stored": "ai",
+  "source": "arabhardware"
+ },
+ {
+  "id": "9e2f18cc4965",
+  "title": "«الدفاع» السعودية و«إس إيه بي» تطلقان مبادرة لإنشاء مختبر لهندسة الذكاء الاصطناعي",
+  "truth": "ai",
+  "old": "ai",
+  "new": "ai",
+  "stored": "ai",
+  "source": "aawsat"
+ },
+ {
+  "id": "2023e0e4f23d",
+  "title": "\"ناسا\" تستعد لنشر الصور الأولى لتلسكوب \"رومان\"",
+  "truth": "science",
+  "old": "science",
+  "new": "science",
+  "stored": "science",
+  "source": "alaraby"
+ },
+ {
+  "id": "ff8034b76bb5",
+  "title": "الذكاء الاصطناعي: هل يحدّ من التفكير المستقل ومهارات التعلم؟",
+  "truth": "ai",
+  "old": "ai",
+  "new": "ai",
+  "stored": "ai",
+  "source": "alaraby"
+ },
+ {
+  "id": "ff713251cc5f",
+  "title": "حريق شوّه وجهها في شهر العسل.. زهيرة تروي كيف تخلى عنها زوجها",
+  "truth": "accidents",
+  "old": "accidents",
+  "new": "accidents",
+  "stored": "accidents",
+  "source": "okaz"
+ },
+ {
+  "id": "b61105c618cf",
+  "title": "نور بارودي ملكة جمال لبنان... أسئلة مربكة",
+  "truth": "culture",
+  "old": "culture",
+  "new": "culture",
+  "stored": "culture",
+  "source": "alaraby"
+ },
+ {
+  "id": "f3cf95479e06",
+  "title": "جامعة جندوبة تنضم بصفة عضو عامل الى اتحاد الجامعات العربية",
+  "truth": "education",
+  "old": "education",
+  "new": "education",
+  "stored": "education",
+  "source": "mosaique"
+ },
+ {
+  "id": "f4cf6539327b",
+  "title": "إخضاع مناهج المدارس الأجنبية والدولية للاعتماد والترخيص",
+  "truth": "education",
+  "old": "education",
+  "new": "education",
+  "stored": "education",
+  "source": "okaz"
+ },
+ {
+  "id": "1717048b558e",
+  "title": "«أسمنت الجوف» السعودية تدرس نقل خط إنتاج إلى سوريا عبر مشروع استثماري مشترك",
+  "truth": "business",
+  "old": "business",
+  "new": "business",
+  "stored": "business",
+  "source": "aawsat"
+ },
+ {
+  "id": "497a10c2130a",
+  "title": "\"سبيس 42\" و\"أمازون ليو\" تطلقان خدمة إنترنت فضائي فائق السرعة",
+  "truth": "tech",
+  "old": "tech",
+  "new": "tech",
+  "stored": "tech",
+  "source": "sky"
+ },
+ {
+  "id": "7a9eb16f2c66",
+  "title": "سانوفي والجمعية السعودية للحساسية والربو والمناعة توقعان مذكرة تفاهم للارتقاء برعاية المصابين بالأمراض الالتهابية من النوع الثاني في المملكة",
+  "truth": "health",
+  "old": "health",
+  "new": "health",
+  "stored": "health",
+  "source": "okaz"
+ },
+ {
+  "id": "9b89bd7be41d",
+  "title": "البطالة في تونس: النساء يدفعن الثمن الأكبر",
+  "truth": "economy",
+  "old": "economy",
+  "new": "economy",
+  "stored": "economy",
+  "source": "bbcar"
+ },
+ {
+  "id": "59a179a1f41b",
+  "title": "سعر كيلو الفراخ البيضاء الآن بعد الانخفاض الكبير.. أسعار الدواجن والبيض اليوم الاثنين 7-12-2026",
+  "truth": "economy",
+  "old": "economy",
+  "new": "economy",
+  "stored": "economy",
+  "source": "almasry"
+ },
+ {
+  "id": "3d5917756bc8",
+  "title": "الوصل الإماراتي يقسو على اتحاد جدة برباعية في دوري أبطال آسيا للنخبة",
+  "truth": "sports",
+  "old": "sports",
+  "new": "sports",
+  "stored": "sports",
+  "source": "vetogate"
+ },
+ {
+  "id": "2721198cf49f",
+  "title": "القيروان: 30 إيطاليا شاركوا في الماراطون الدولي يزورون معالم أثرية ودينية بالجهة",
+  "truth": "misc",
+  "old": "culture",
+  "new": "culture",
+  "stored": "culture",
+  "source": "alchourouk"
+ },
+ {
+  "id": "f7c54f324339",
+  "title": "حتى المقاتلون.. على طريقة رونالدو",
+  "truth": "misc",
+  "old": "misc",
+  "new": "misc",
+  "stored": "misc",
+  "source": "okaz"
+ },
+ {
+  "id": "4470ddfbbe1c",
+  "title": "«الصحة العالمية»: مقتل عاملين خلال نقل إمدادات «إيبولا» في الكونغو",
+  "truth": "health",
+  "old": "health",
+  "new": "health",
+  "stored": "health",
+  "source": "aawsat"
+ },
+ {
+  "id": "0a91dfd8ecb5",
+  "title": "الطقس غدا.. انخفاض جديد بالحرارة وأمطار غزيرة ورعدية والصغرى بالقاهرة 10 درجات",
+  "truth": "weather",
+  "old": "weather",
+  "new": "weather",
+  "stored": "weather",
+  "source": "youm7_reports"
+ },
+ {
+  "id": "253d20337076",
+  "title": "«مونديال الناشئين»: 6 منتخبات تطارد لقبها الأول",
+  "truth": "sports",
+  "old": "sports",
+  "new": "sports",
+  "stored": "sports",
+  "source": "aawsat"
+ },
+ {
+  "id": "35bb05ef867d",
+  "title": "منظمة التجارة البحرية البريطانية: تعرض ناقلة نفط لمقذوف مجهول في مضيق هرمز دون أضرار",
+  "truth": "security",
+  "old": "energy",
+  "new": "energy",
+  "stored": "energy",
+  "source": "youm7_arab"
+ },
+ {
+  "id": "02f5f63eb874",
+  "title": "إزالة 4 حالات تعدٍ في حملات على البناء المخالف بالشرقية",
+  "truth": "misc",
+  "old": "misc",
+  "new": "misc",
+  "stored": "misc",
+  "source": "vetogate"
+ },
+ {
+  "id": "740d56234ab4",
+  "title": "العلماء يجدون \"زراً\" في الدماغ لتعزيز كفاءة النوم",
+  "truth": "science",
+  "old": "health",
+  "new": "science",
+  "stored": "science",
+  "source": "alaraby"
+ },
+ {
+  "id": "ae12aaf7bf3a",
+  "title": "اليوم السابع من الاحتجاجات... مؤيدو \"حزب الله\" يصوبون الليزر نحو مكاتب \"النهار\" في وسط بيروت",
+  "truth": "politics",
+  "old": "politics",
+  "new": "politics",
+  "stored": "politics",
+  "source": "annahar"
+ },
+ {
+  "id": "e343a8006c7c",
+  "title": "ضبط صانعة محتوى بالوراق لنشرها مقاطع تتضمن ألفاظا إباحية لزيادة المشاهدات",
+  "truth": "accidents",
+  "old": "misc",
+  "new": "misc",
+  "stored": "accidents",
+  "source": "youm7_accidents"
+ },
+ {
+  "id": "2741f6f07821",
+  "title": "رودجرز... إجابة «مبهمة» تزيد الغموض حول عودة ريتيغي",
+  "truth": "sports",
+  "old": "misc",
+  "new": "misc",
+  "stored": "misc",
+  "source": "aawsat"
+ },
+ {
+  "id": "9062a8f5517d",
+  "title": "موظف سابق في «ناسا» يسرق عجلة مركبة فضائية ويعرضها للبيع على «فيسبوك»",
+  "truth": "science",
+  "old": "science",
+  "new": "science",
+  "stored": "science",
+  "source": "aawsat"
+ },
+ {
+  "id": "c569dccc9e31",
+  "title": "ترند الفواكه بالذكاء الاصطناعي: لماذا نتابع مسلسلات أبطالها من الفراولة والموز؟",
+  "truth": "ai",
+  "old": "sports",
+  "new": "culture",
+  "stored": "culture",
+  "source": "bbcar"
+ },
+ {
+  "id": "6385208a6a8b",
+  "title": "طرق علمية تعزز الإنذار المبكر بالفيضانات في أفريقيا",
+  "truth": "weather",
+  "old": "weather",
+  "new": "weather",
+  "stored": "weather",
+  "source": "aawsat"
+ },
+ {
+  "id": "cb7aa221eead",
+  "title": "النويهي لـ«الشرق الأوسط»: جبهات «صبر» أفشلت هجمات الحوثيين",
+  "truth": "security",
+  "old": "security",
+  "new": "security",
+  "stored": "security",
+  "source": "aawsat"
+ },
+ {
+  "id": "25154b0ab8c8",
+  "title": "ديون فنزويلا تتجاوز حجم اقتصادها مرتين",
+  "truth": "economy",
+  "old": "economy",
+  "new": "economy",
+  "stored": "economy",
+  "source": "alaraby"
+ },
+ {
+  "id": "37f1dda1e9ec",
+  "title": "\"صفحة مظلمة طويت، لكن جروح عدد كبير من الأسر لا تزال مفتوحة\" - المؤسسة المعنية بالمفقودين في سوريا",
+  "truth": "politics",
+  "old": "misc",
+  "new": "misc",
+  "stored": "misc",
+  "source": "unar"
+ },
+ {
+  "id": "a3376d6ed3b6",
+  "title": "السودان: 23 قتيلا بينهم أطفال في هجوم بمسيّرة على عربة تقل مدنيين في غرب كردفان",
+  "truth": "security",
+  "old": "security",
+  "new": "security",
+  "stored": "security",
+  "source": "france24ar"
+ },
+ {
+  "id": "80bb0c4f538c",
+  "title": "وفاة إمام المسجد الأقصى الشيخ محمد بطيخ عن 78 عامًا",
+  "truth": "misc",
+  "old": "accidents",
+  "new": "accidents",
+  "stored": "accidents",
+  "source": "palinfo"
+ },
+ {
+  "id": "14117b52d62a",
+  "title": "‏تاسي: صفقة خاصة على مصرف الراجحي بقيمة 21.1 مليون ريال",
+  "truth": "economy",
+  "old": "business",
+  "new": "business",
+  "stored": "business",
+  "source": "argaam"
+ },
+ {
+  "id": "c1b5745e81d3",
+  "title": "اشتباه تسمم 25 طالباً في مدرسة مصرية بالمنيا",
+  "truth": "accidents",
+  "old": "education",
+  "new": "education",
+  "stored": "education",
+  "source": "okaz"
+ },
+ {
+  "id": "8194b0846b23",
+  "title": "رئيسة الاستخبارات البريطانية: مخاطر الذكاء الاصطناعي حقيقية",
+  "truth": "ai",
+  "old": "ai",
+  "new": "ai",
+  "stored": "ai",
+  "source": "dwar"
+ },
+ {
+  "id": "afa6580bcea5",
+  "title": "بالصور.. لبنان يختار ملكة جمال للعام 2026",
+  "truth": "culture",
+  "old": "culture",
+  "new": "culture",
+  "stored": "culture",
+  "source": "sky"
+ },
+ {
+  "id": "536aa6459867",
+  "title": "جوجل تطلق النسخة التجريبية الأولى من نظام Android 18 لأجهزة Pixel",
+  "truth": "tech",
+  "old": "tech",
+  "new": "tech",
+  "stored": "tech",
+  "source": "arabhardware"
+ },
+ {
+  "id": "1deeb07db10e",
+  "title": "ترمب كرّمه في البيت الأبيض.. وفاة أحد أبطال الشيفرة النافاجوية عن 101 عام",
+  "truth": "misc",
+  "old": "politics",
+  "new": "politics",
+  "stored": "politics",
+  "source": "okaz"
+ },
+ {
+  "id": "c2d52d4846d8",
+  "title": "وزير الخارجية يؤكد لمسعد بولس على عدم وجود حلول عسكرية لأزمات المنطقة",
+  "truth": "politics",
+  "old": "security",
+  "new": "politics",
+  "stored": "politics",
+  "source": "vetogate"
+ },
+ {
+  "id": "fb80a860707e",
+  "title": "رئيس جامعة طنطا يشهد حفل تخرج الدفعة الأولى من خريجي المنح المزدوجة",
+  "truth": "education",
+  "old": "education",
+  "new": "culture",
+  "stored": "culture",
+  "source": "elaosboa"
+ },
+ {
+  "id": "156511b7a61c",
+  "title": "«سحر الإبل» يجذب الأجانب إلى ميادين الصياهد",
+  "truth": "culture",
+  "old": "misc",
+  "new": "tech",
+  "stored": "tech",
+  "source": "aawsat"
+ },
+ {
+  "id": "45935a184f61",
+  "title": "مخزون النفط الاستراتيجي الأمريكي يتراجع إلى أدنى مستوياته منذ عام 1982",
+  "truth": "energy",
+  "old": "energy",
+  "new": "energy",
+  "stored": "energy",
+  "source": "alquds"
+ },
+ {
+  "id": "90c205d4273d",
+  "title": "جواد العناني \"في رواية أخرى\"",
+  "truth": "culture",
+  "old": "culture",
+  "new": "culture",
+  "stored": "culture",
+  "source": "alaraby"
+ },
+ {
+  "id": "cf935953ea7b",
+  "title": "مصر تستهدف تعظيم عوائد قناة السويس الاستراتيجية.. فما خطتها؟",
+  "truth": "economy",
+  "old": "economy",
+  "new": "economy",
+  "stored": "economy",
+  "source": "alaraby"
+ },
+ {
+  "id": "66fbbea152cb",
+  "title": "«أوبن إيه آي» و«أنثروبيك» ترصدان ثغرات في أنظمة التشفير",
+  "truth": "ai",
+  "old": "tech",
+  "new": "ai",
+  "stored": "ai",
+  "source": "aawsat"
+ },
+ {
+  "id": "34807777dd97",
+  "title": "«تسلا» و«سبايس إكس» تنهيان محادثات الاندماج بسبب خلاف على التقييم",
+  "truth": "business",
+  "old": "tech",
+  "new": "tech",
+  "stored": "tech",
+  "source": "aawsat"
+ },
+ {
+  "id": "84125218ee19",
+  "title": "خبير: الذكاء الاصطناعي يسهم بإثراء تجربة تعلم الأبناء",
+  "truth": "ai",
+  "old": "ai",
+  "new": "ai",
+  "stored": "ai",
+  "source": "ajel"
+ },
+ {
+  "id": "fe301580fc2d",
+  "title": "هل يدفع المقيم الأجنبي ضريبة دخل 20٪ من الأرباح السنوية لنشاطه الاقتصادي؟ الزكاة والجمارك تجيب",
+  "truth": "economy",
+  "old": "business",
+  "new": "business",
+  "stored": "business",
+  "source": "ajel"
+ },
+ {
+  "id": "36b8a1e44906",
+  "title": "«موديز» تستحوذ على حصة أقلية في «تصنيف» السعودية",
+  "truth": "business",
+  "old": "misc",
+  "new": "misc",
+  "stored": "misc",
+  "source": "aawsat"
+ },
+ {
+  "id": "b71fa0393549",
+  "title": "الصحة: 6 شهداء و16 مصابًا في غزة بـ 24 ساعة",
+  "truth": "security",
+  "old": "health",
+  "new": "health",
+  "stored": "health",
+  "source": "palinfo"
+ },
+ {
+  "id": "2a902c8b9e09",
+  "title": "حالة الطقس في مصر.. الأرصاد تكشف لـ «الأسبوع» موعد تحسن الأحوال الجوية وتفاصيل موجات البرد المقبلة",
+  "truth": "weather",
+  "old": "weather",
+  "new": "weather",
+  "stored": "weather",
+  "source": "elaosboa"
+ },
+ {
+  "id": "34ef8a639a2e",
+  "title": "رئيس الحكومة اللبنانية: إهانة المتظاهرين لـ«اتفاق الطائف» خيانة عظمى",
+  "truth": "politics",
+  "old": "politics",
+  "new": "politics",
+  "stored": "politics",
+  "source": "aawsat"
+ },
+ {
+  "id": "c7a7efd71045",
+  "title": "\"جمع السماء بالأرض\".. ماسك يحلم بإمبراطورية تجمع تسلا وسبيس إكس",
+  "truth": "business",
+  "old": "tech",
+  "new": "tech",
+  "stored": "tech",
+  "source": "dwar"
+ },
+ {
+  "id": "c14d63a72343",
+  "title": "تحالف الشرعية: اعتراض وتدمير طائرة مسيرة أطلقتها ميليشيا الحوثي على المنطقة الغربية",
+  "truth": "security",
+  "old": "security",
+  "new": "security",
+  "stored": "security",
+  "source": "youm7_arab"
+ },
+ {
+  "id": "399093782d36",
+  "title": "لماذا يخشى العلماء \"البقعة الباردة\" وهل تهدد نظام الطقس العالمي؟",
+  "truth": "science",
+  "old": "weather",
+  "new": "science",
+  "stored": "science",
+  "source": "independentarabia"
+ },
+ {
+  "id": "e65e86f80b1e",
+  "title": "مدرب الخلود: أبها لا يستحق مركزه الحالي",
+  "truth": "sports",
+  "old": "sports",
+  "new": "sports",
+  "stored": "sports",
+  "source": "aawsat"
+ },
+ {
+  "id": "2f5a1969a8c8",
+  "title": "حبس الزوج المتهم بإنهاء حياة زوجته خنقا بالإسكندرية على ذمة التحقيقات",
+  "truth": "accidents",
+  "old": "misc",
+  "new": "misc",
+  "stored": "accidents",
+  "source": "youm7_accidents"
+ },
+ {
+  "id": "cfc09a39b2ac",
+  "title": "نهاية التشفير التقليدي.. ماذا سيحدث عند حلول \"يوم كيو\"؟",
+  "truth": "tech",
+  "old": "tech",
+  "new": "tech",
+  "stored": "tech",
+  "source": "sky"
+ },
+ {
+  "id": "a966922b11f9",
+  "title": "«ناسا» تستعد للكشف عن الصور الأولى من تلسكوب رومان",
+  "truth": "science",
+  "old": "energy",
+  "new": "science",
+  "stored": "science",
+  "source": "aawsat"
+ },
+ {
+  "id": "13d7439279e8",
+  "title": "مصر.. \"نوة قاسم\" تغرق الطرق.. ومصير الدراسة يثير التساؤلات",
+  "truth": "weather",
+  "old": "weather",
+  "new": "weather",
+  "stored": "weather",
+  "source": "sky"
+ },
+ {
+  "id": "4518f4b0958b",
+  "title": "المدارس تعلن إجراءات أداء امتحان البرمجة لطلاب أولى ثانوي",
+  "truth": "education",
+  "old": "education",
+  "new": "education",
+  "stored": "education",
+  "source": "youm7"
+ },
+ {
+  "id": "70db90251f1f",
+  "title": "التدخين والكحول وراء نصف حالات السرطان التي يمكن الوقاية منها",
+  "truth": "health",
+  "old": "health",
+  "new": "health",
+  "stored": "health",
+  "source": "independentarabia"
+ },
+ {
+  "id": "3ec7970b08c3",
+  "title": "جلاوي يبحث مع مجمع «سيمنس موبيليتي» الألماني عصرنة السكك الحديدية في الجزائر",
+  "truth": "business",
+  "old": "misc",
+  "new": "misc",
+  "stored": "misc",
+  "source": "ennahar"
+ },
+ {
+  "id": "7e39d0372d3a",
+  "title": "ناسا تستعد لكشف عن أولى صور تلسكوب \"رومان\" لرسم \"خريطة غير مسبوقة للكون\"",
+  "truth": "science",
+  "old": "science",
+  "new": "science",
+  "stored": "science",
+  "source": "france24ar"
+ },
+ {
+  "id": "98659754febc",
+  "title": "من هم أفضل 10 متخصصين في الركلات الحرة بتاريخ «البريميرليغ»؟",
+  "truth": "sports",
+  "old": "sports",
+  "new": "sports",
+  "stored": "sports",
+  "source": "aawsat"
+ },
+ {
+  "id": "1e07be67e00e",
+  "title": "وزارة الطاقة الأمريكية تلغي التصريح الأمني لجنسن هوانغ ولا خطط لإعادته",
+  "truth": "politics",
+  "old": "energy",
+  "new": "energy",
+  "stored": "energy",
+  "source": "aitnews"
+ },
+ {
+  "id": "63a8f5e219a4",
+  "title": "السعودية توسّع تصنيف الأنشطة الاقتصادية في بيانات الناتج المحلي إلى 24 نشاطاً",
+  "truth": "economy",
+  "old": "economy",
+  "new": "economy",
+  "stored": "economy",
+  "source": "aawsat"
+ },
+ {
+  "id": "0b41ac28d3ad",
+  "title": "محاكمةُ بردِ الخيام",
+  "truth": "politics",
+  "old": "weather",
+  "new": "weather",
+  "stored": "weather",
+  "source": "alquds"
+ }
+]

@@ -27,7 +27,8 @@ oracle("ctry=SA,AE", a => a.ctry.includes("SA") || a.ctry.includes("AE"), "count
 oracle("src=bbcar,sky", a => ["bbcar", "sky"].includes(a.source), "source multi (bbcar,sky)");
 oracle("lang=en", a => a.lang === "en", "language=en");
 oracle("lang=ar", a => a.lang === "ar", "language=ar");
-ck("language=fr is non-empty and every result is French (France 24 FR)", run("lang=fr").length > 0 && run("lang=fr").every(a => a.lang === "fr"), run("lang=fr").length + " items");
+ck("language=fr returns nothing in the Arabic-only edition (no French items stored)", run("lang=fr").length === 0, run("lang=fr").length + " items");
+ck("every stored article is Arabic-lang", run("").every(a => a.lang === "ar"), "n=" + run("").length);
 oracle("img=1", a => !!a.image, "with images");
 oracle("vid=1", a => !!a.v, "with video");
 oracle("off=1", a => (srcs[a.source] || {}).official, "official sources");
@@ -52,11 +53,11 @@ for (const c of combos) {
 }
 // search
 const q = s => run("nodup=0&q=" + encodeURIComponent(s));
-ck("search English single word", q("Trump").length > 0 && q("Trump").every(a => /trump/i.test(a.title + a.summary + a.source) || true), q("Trump").length + " hits");
+ck("search Arabic single word", q("ترامب").length > 0, q("ترامب").length + " hits");
 ck("search Arabic single word", q("السعودية").length > 0, q("السعودية").length + " hits");
 ck("search Arabic spelling variants agree (ة/ه, أ/ا, ى/ي)", q("السعوديه").length === q("السعودية").length && q("الاهلي").length === q("الأهلي").length && q("مستشفى").length === q("مستشفي").length);
 ck("search multi-word is AND (subset of each single word)", (() => { const m = ids(q("oil prices")), a = ids(q("oil")), b = ids(q("prices")); return sub(m, a) && sub(m, b); })());
-ck("search matches source name", q("Wired").length > 0 && q("Wired").some(a => a.source === "wired"));
+ck("search matches source name", q("اليوم السابع").length > 0);
 ck("search matches category name", q("Sports").length > 0);
 ck("search matches country name", q("Egypt").length > 0);
 ck("search no-hit returns 0", q("zzqqxx9").length === 0);

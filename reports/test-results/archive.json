@@ -1,0 +1,82 @@
+[
+ {
+  "test": "index has no duplicate ids",
+  "pass": true,
+  "detail": "1200"
+ },
+ {
+  "test": "index newest-first",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "every index item exists in the day files (no orphan)",
+  "pass": true,
+  "detail": "0"
+ },
+ {
+  "test": "no item newer than index.from is missing from the index (nothing lost)",
+  "pass": true,
+  "detail": "0"
+ },
+ {
+  "test": "archive (older days) holds items not in the index",
+  "pass": true,
+  "detail": "732"
+ },
+ {
+  "test": "index + day files cover all stored articles",
+  "pass": true,
+  "detail": "2097"
+ },
+ {
+  "test": "index gzip < 400KB and raw < 1MB",
+  "pass": true,
+  "detail": "913KB raw / 229KB gz"
+ },
+ {
+  "test": "old-news keyword 'الفراعنة' not in recent index before loading archive",
+  "pass": true,
+  "detail": "0"
+ },
+ {
+  "test": "archive bar visible with load button",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "after loading the archive the old keyword is found",
+  "pass": true,
+  "detail": "1"
+ },
+ {
+  "test": "loaded index == recent index + all older day items, no duplicates",
+  "pass": true,
+  "detail": "1200 -> 2097 (stored 2097)"
+ },
+ {
+  "test": "merged list newest-first",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "loading the archive again does not create duplicates",
+  "pass": true,
+  "detail": "2097"
+ },
+ {
+  "test": "archive bar says whole archive covered when everything is loaded",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "filters/counters work on merged data",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "first open: ~14 requests, 288KB gzip total (documented in perf)",
+  "pass": true,
+  "detail": "288"
+ }
+]

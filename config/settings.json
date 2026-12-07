@@ -4,7 +4,8 @@
  "max_item_age_days": 30,
  "latest_size": 120,
  "feed_size": 100,
- "search_days": 30,
+ "search_days": 3,
+ "search_max_items": 1200,
  "summary_max": 200,
  "gate": {
   "min_ok_source_ratio": 0.5,

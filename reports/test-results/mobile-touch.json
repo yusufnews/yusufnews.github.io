@@ -12,7 +12,7 @@
  {
   "test": "Pixel 412x915: smallest tap target >= 32px",
   "pass": true,
-  "detail": "min 36px; small: []"
+  "detail": "min 32px; small: []"
  },
  {
   "test": "Pixel 412x915: header sticky takes <= 38% of viewport, or is non-sticky",
@@ -30,6 +30,56 @@
   "detail": ""
  },
  {
+  "test": "Large phone landscape 740x360: no horizontal overflow on 7 pages x ar/en",
+  "pass": true,
+  "detail": "ok"
+ },
+ {
+  "test": "Large phone landscape 740x360: smallest tap target >= 32px",
+  "pass": true,
+  "detail": "min 32px; small: []"
+ },
+ {
+  "test": "Large phone landscape 740x360: header sticky takes <= 38% of viewport, or is non-sticky",
+  "pass": true,
+  "detail": "152px of 360px = 42%, position=static"
+ },
+ {
+  "test": "Large phone landscape 740x360: body text >= 13px",
+  "pass": true,
+  "detail": "14.08"
+ },
+ {
+  "test": "Large phone landscape 740x360: RTL page direction and first card inside viewport",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "Tablet 768x1024: no horizontal overflow on 7 pages x ar/en",
+  "pass": true,
+  "detail": "ok"
+ },
+ {
+  "test": "Tablet 768x1024: smallest tap target >= 32px",
+  "pass": true,
+  "detail": "min 32px; small: []"
+ },
+ {
+  "test": "Tablet 768x1024: header sticky takes <= 38% of viewport, or is non-sticky",
+  "pass": true,
+  "detail": "152px of 1024px = 15%, position=sticky"
+ },
+ {
+  "test": "Tablet 768x1024: body text >= 13px",
+  "pass": true,
+  "detail": "14.08"
+ },
+ {
+  "test": "Tablet 768x1024: RTL page direction and first card inside viewport",
+  "pass": true,
+  "detail": ""
+ },
+ {
   "test": "touch: tapping 'Filters' opens the panel",
   "pass": true,
   "detail": ""
@@ -37,7 +87,7 @@
  {
   "test": "touch: tapping a category chip filters (instant)",
   "pass": true,
-  "detail": "284 ms incl. scroll"
+  "detail": "288 ms incl. scroll"
  },
  {
   "test": "touch: results match the engine after the tap",
@@ -55,9 +105,9 @@
   "detail": ""
  },
  {
-  "test": "images use native lazy loading",
+  "test": "images use native lazy loading (only the hero/LCP image is eager)",
   "pass": true,
-  "detail": "4 images"
+  "detail": "32 images"
  },
  {
   "test": "no JavaScript exceptions across all mobile runs",

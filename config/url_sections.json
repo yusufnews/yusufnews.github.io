@@ -1,0 +1,33 @@
+{
+ "_enabled": false,
+ "_decision": "DISABLED 2026-12-07: mean accuracy change across 4 labelled sets +0.6 pt (dev -1.7, eval +2.0, test2 +2.3, final test3 -0.3); URL label correct only 50% on test3. Kept as an experiment; see docs/CLASSIFICATION-EVAL.md.",
+ "_note": "The publisher's own section label taken from the article URL path (first or second path segment). Applied only when unambiguous; wins over keyword scoring. Sections that mix topics (local, variety, society, international, technology, middle-east, world) are deliberately absent.",
+ "okaz": {
+  "sport": "sports",
+  "economy": "economy",
+  "politics": "politics",
+  "culture": "culture"
+ },
+ "ajel": {
+  "sports": "sports",
+  "economy": "economy",
+  "entertainment": "culture"
+ },
+ "alaraby": {
+  "politics": "politics",
+  "economy": "economy",
+  "sport": "sports"
+ },
+ "annahar": {
+  "sports": "sports",
+  "culture": "culture"
+ },
+ "independentarabia": {
+  "sport": "sports",
+  "arts-entertainment": "culture",
+  "tech": "tech"
+ },
+ "sky": {
+  "sport": "sports"
+ }
+}

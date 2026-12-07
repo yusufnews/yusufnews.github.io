@@ -1,0 +1,162 @@
+[
+ {
+  "test": "[mobile] A1 #/?ctry=PS: hash kept",
+  "pass": true,
+  "detail": "#/?ctry=PS"
+ },
+ {
+  "test": "[mobile] A2 #/?ctry=PS: filter panel is closed on load",
+  "pass": true,
+  "detail": "False"
+ },
+ {
+  "test": "[mobile] A3 #/?ctry=PS: news are shown directly",
+  "pass": true,
+  "detail": "24 cards"
+ },
+ {
+  "test": "[mobile] A4 shown cards == engine result for ctry=PS (same ids, same order)",
+  "pass": true,
+  "detail": "24 matches"
+ },
+ {
+  "test": "[mobile] A5 every card is a Palestine item",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "[mobile] A6 active filter chip visible",
+  "pass": true,
+  "detail": "['فلسطين ×']"
+ },
+ {
+  "test": "[mobile] A7 first visible content is the news, not the filter panel (results top inside viewport)",
+  "pass": true,
+  "detail": "534 of 844"
+ },
+ {
+  "test": "[mobile] A8 panel still closed 3 s later (after the background index load re-render)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "[mobile] A9 newest first",
+  "pass": true,
+  "detail": "24 items"
+ },
+ {
+  "test": "[mobile] B1 panel opens only by user click",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "[mobile] B2 category chip applies at once",
+  "pass": true,
+  "detail": "#/?ctry=PS&cat=sports"
+ },
+ {
+  "test": "[mobile] B3 filter panel stays as the user left it (open)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "[mobile] B4 previous filter (PS) kept",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "[mobile] B5 results updated to PS+sports",
+  "pass": true,
+  "detail": "9 matches, 9 shown"
+ },
+ {
+  "test": "[mobile] B6 no page reload (marker survived)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "[mobile] B7 two active chips",
+  "pass": true,
+  "detail": "['رياضة ×', 'فلسطين ×']"
+ },
+ {
+  "test": "[mobile] B8 mobile: news visible under the open panel (results top inside viewport)",
+  "pass": true,
+  "detail": "70 of 844"
+ },
+ {
+  "test": "[mobile] B9 adding a 2nd country applies at once and panel stays open",
+  "pass": true,
+  "detail": "#/?ctry=PS%2CEG&cat=sports"
+ },
+ {
+  "test": "[mobile] C1 user closes panel manually",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "[mobile] C2 removing a chip from the bar updates hash + results, panel stays closed",
+  "pass": true,
+  "detail": "#/?ctry=PS%2CEG ['فلسطين ×', 'مصر ×']"
+ },
+ {
+  "test": "[mobile] C3 results match engine after removal",
+  "pass": true,
+  "detail": "24 matches"
+ },
+ {
+  "test": "[mobile] D1 header country select applies, panel stays closed",
+  "pass": true,
+  "detail": "#/?ctry=EG"
+ },
+ {
+  "test": "[mobile] D2 search keeps the country filter and panel stays closed",
+  "pass": true,
+  "detail": "#/?ctry=EG&q=oil"
+ },
+ {
+  "test": "[mobile] E1 data refresh does not reopen the panel",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "[mobile] E2 background re-render does not reopen the panel",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "[mobile] F1 period select applies and panel stays open",
+  "pass": true,
+  "detail": "#/?cat=sports&ctry=EG&per=7d"
+ },
+ {
+  "test": "[mobile] F2 scroll position kept after a filter change",
+  "pass": true,
+  "detail": "300 -> 300"
+ },
+ {
+  "test": "[mobile] G1 'clear all' empties filters, keeps the panel state",
+  "pass": true,
+  "detail": "#/"
+ },
+ {
+  "test": "[mobile] H1 legacy #/c/sports route still works",
+  "pass": true,
+  "detail": "#/?cat=sports"
+ },
+ {
+  "test": "[mobile] H2 #/sources route works",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "[mobile] H3 #/about route works",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "[mobile] H4 no JS exceptions",
+  "pass": true,
+  "detail": "[]"
+ }
+]
