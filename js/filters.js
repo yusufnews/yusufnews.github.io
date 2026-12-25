@@ -80,6 +80,19 @@
   // exact condition for the "breaking" badge: a marker found in the source data, and recent
   const isBreaking = (a, now) => (a.ct || []).includes("breaking") && now - Date.parse(a.published) < 864e5;
 
-  const api = { parse, run, matches, relevance, activeCount, isBreaking, norm, PER, KEYS };
+  // related news: same event group first, then category/country/keyword overlap; only genuinely related items qualify
+  const STOP=new Set("في من الي على عن ان ما لا لم لن هو هي كان كانت هذا هذه ذلك التي الذي مع بعد قبل عند لدى بين غير كل أي ايضا كما لقد قد يتم تكون يكون له لها به بها فيه فيها منه منها عليه عليها the and for with from that this are was were has have will its their they said says after before over under into about".split(" "));
+  const toks=a=>new Set(norm((a.title||"")+" "+(a.summary||"")).replace(/[^\p{L}\p{N} ]/gu," ").split(/\s+/).filter(w=>w.length>=3&&!STOP.has(w)));
+  function related(a,all,cap){const at=toks(a),out=[];
+    for(const b of all){if(!b||b.id===a.id)continue;let sc=0;
+      if(a.group&&b.group===a.group)sc+=10;
+      if(b.category&&b.category===a.category)sc+=3;
+      sc+=Math.min(4,2*(b.ctry||[]).filter(c=>(a.ctry||[]).includes(c)).length);
+      let kw=0;for(const w of toks(b))if(at.has(w))kw++;
+      sc+=Math.min(8,2*kw);
+      if(sc>=3)out.push([sc,b]);}
+    out.sort((x,y)=>y[0]-x[0]||(y[1].published<x[1].published?-1:1));
+    return out.slice(0,cap||12).map(x=>x[1]);}
+  const api = { parse, run, matches, relevance, activeCount, isBreaking, norm, related, PER, KEYS };
   if (typeof module !== "undefined") module.exports = api; else g.YNF = api;
 })(typeof window !== "undefined" ? window : globalThis);
