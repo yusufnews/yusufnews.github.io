@@ -72,10 +72,10 @@ function card(a,big,info){const sv=S.saved.some(x=>x.id===a.id);
  const cn=(a.ctry||[]).slice(0,2).map(kname).join(" · ");
  return `<article class="card ${big?"big":""}">${a.image?`<img class="im" width="640" height="360" ${big?'fetchpriority="high"':'loading="lazy"'} decoding="async" src="${esc(su(a.image))}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:""}<div class="b">
  <div class="meta">${badges(a)}<span class="tag">${esc(cname(a.category))}</span><span class="tag">${esc(cn)}</span>${gs>1?`<span class="tag">${gs} ${t("srcs")}</span>`:""}</div>
- <h3><a href="#/a/${esc(a.id)}">${esc(a.title)}</a></h3>${a.summary&&a.summary!==a.title?`<p>${esc(a.summary.slice(0,150))}</p>`:""}${relH}
+ <h3><a href="${esc(su(a.url))}" target="_blank" rel="noopener nofollow">${esc(a.title)}</a></h3>${a.summary&&a.summary!==a.title?`<p>${esc(a.summary.slice(0,150))}</p>`:""}${relH}
  <div class="ft"><span title="${t("pub")}: ${full(a.published)}${a.collected?" | "+t("col")+": "+full(a.collected):""}"><b>${esc(sname(a.source))}</b> · <time datetime="${esc(a.published)}">${full(a.published)}</time> · ${ago(a.published)}</span>
  <button class="save ${sv?"on":""}" data-id="${a.id}" aria-label="save" aria-pressed="${sv}">${sv?"★":"☆"}</button></div>
- <a class="rd" href="#/a/${esc(a.id)}">${t("read")}</a></div></article>`}
+ <a class="rd" href="${esc(su(a.url))}" target="_blank" rel="noopener nofollow">${t("read")}</a></div></article>`}
 async function loadIndex(){if(S.index)return S.index;const j=await jget("search/index.json");S.index=j.articles;S.idxFrom=j.from||"";S.arch=new Set();S.base=j.articles.length;return S.index}
 /* Option B: the search index holds only the newest items (bounded). Older news is searched by loading the existing per-day files on demand, merged by id (no duplicates), newest first. */
 function archDays(){const from=(S.idxFrom||"").slice(0,10);return Object.keys(S.data.manifest.files).filter(k=>k.startsWith("days/")).map(k=>k.slice(5,15)).filter(d=>d<=from&&!S.arch.has(d)).sort().reverse()}
@@ -86,7 +86,7 @@ async function coverRange(f){if(!S.index)return;const PERD={"48h":2,"7d":7,"30d"
  if(!lo)return;const d0=new Date(lo+"T00:00:00Z");d0.setUTCDate(d0.getUTCDate()-1);const lim=d0.toISOString().slice(0,10);   // one day of slack for time zones
  const need=archDays().filter(d=>d>=lim);if(need.length)await loadArchive(need.length)}
 function archBar(){if(!S.index||!S.arch)return"";const left=archDays().length,oldest=S.index.length?S.index[S.index.length-1].published.slice(0,10):"";return `<div class="pager arch"><span class="mute">${left?t("archInfo"):t("archAll")} ${oldest}</span>${left?` <button class="btn" id="arch">${t("archMore")} (${left} ${t("archLeft")})</button>`:""}</div>`}
-function minirow(a){return `<li><a href="#/a/${esc(a.id)}">${esc(a.title)}</a> <small>${esc(sname(a.source))} · ${ago(a.published)}</small></li>`}
+function minirow(a){return `<li><a href="${esc(su(a.url))}" target="_blank" rel="noopener nofollow">${esc(a.title)}</a> <small>${esc(sname(a.source))} · ${ago(a.published)}</small></li>`}
 function setP(k,v){const r=route(),q=new URLSearchParams(r.q);let p=r.p;if(p.startsWith("c/")){q.set("cat",p.slice(2));p=""}
  v===""||v==null||v===false?q.delete(k):q.set(k,v);if(k==="per"&&v!=="custom"){q.delete("from");q.delete("to")}go(p.startsWith("day/")?p:"",q)}
 function toggle(k,id){const f=YNF.parse(route().q);const r=route();let cur=r.p.startsWith("c/")&&k==="cat"?[r.p.slice(2)]:f[k].slice();const i=cur.indexOf(id);i>=0?cur.splice(i,1):cur.push(id);setP(k,cur.join(","))}
@@ -126,35 +126,11 @@ function crumbs(r,f){const home=`<li><a href="#/">${S.lang==="ar"?"الرئيس�
  if(r.p==="sources")last=t("sources");else if(r.p==="about")last=t("about");else if(r.p==="saved")last=t("saved");
  else if(f&&f.cat.length===1&&!f.ctry.length)last=cname(f.cat[0]);else if(f&&f.ctry.length===1&&!f.cat.length)last=kname(f.ctry[0]);
  return last?`<nav class="crumbs" aria-label="breadcrumb"><ol>${home}<li aria-current="page">${esc(last)}</li></ol></nav>`:""}
-async function findArticle(id){let a=S.saved.find(x=>x.id===id)||(S.list||[]).find(x=>x.id===id);if(a)return a;
- try{a=(await jget("latest.json")).articles.find(x=>x.id===id);if(a)return a}catch(e){}
- await loadIndex();a=S.index.find(x=>x.id===id);if(a)return a;
- while(archDays().length){await loadArchive(2);a=S.index.find(x=>x.id===id);if(a)return a}return null}
-async function articlePage(app,id){app.innerHTML=`<div class="empty">${t("loading")}</div>`;
- const a=await findArticle(id);if(!a){app.innerHTML=`<div class="empty">${t("notFound")}<p><a class="btn" href="#/">${t("back")}</a></p></div>`;return}
- S.list=[a,...(S.index||[])];document.title=a.title+" | Yusuf News";scrollTo(0,0);
- const cn=(a.ctry||[]).map(kname).join(" · ");
- app.innerHTML=`<article class="page art"><p><a class="btn" href="javascript:history.back()">← ${t("back")}</a></p>
- <div class="meta">${badges(a)}<span class="tag">${esc(cname(a.category))}</span><span class="tag">${esc(cn)}</span></div>
- <h1>${esc(a.title)}</h1><p class="mute"><b>${esc(sname(a.source))}</b> · <time datetime="${esc(a.published)}">${full(a.published)}</time> · ${ago(a.published)}</p>
- ${a.image?`<img class="artim" src="${esc(su(a.image))}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:""}
- ${a.summary&&a.summary!==a.title?`<p class="lede">${esc(a.summary)}</p>`:""}
- <p><a class="rd" href="${esc(su(a.url))}" target="_blank" rel="noopener nofollow">${t("openSrc")} ↗</a></p>
- <p class="mute" id="embmsg">${t("embedNote")}</p>
- <iframe class="emb" id="emb" src="${esc(su(a.url))}" title="${esc(sname(a.source))}" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-popups allow-forms"></iframe>
- <h2 class="sec">${t("related")}</h2><div class="grid" id="relgrid"></div></article>`;
- const fr=document.getElementById("emb");let loaded=false;
- fr.addEventListener("load",()=>{loaded=true});
- setTimeout(()=>{if(!loaded&&document.getElementById("emb"))document.getElementById("embmsg").textContent=t("embedNote")},6000);
- try{await loadIndex();if(archDays().length)await loadArchive(2)}catch(e){}
- const rel=YNF.related(a,S.index||[],12),g=document.getElementById("relgrid");
- if(g)g.innerHTML=rel.length?rel.map(x=>card(x,false,null)).join(""):`<p class="mute">${t("nodata")}</p>`}
 async function view(){if(!S.data||!S.data.cats)return;const r=route(),app=$("#app");
  if(r.p==="sources"){await srcPage(app);{const ss=document.getElementById("seo-static");if(ss)ss.remove()}app.insertAdjacentHTML("afterbegin",crumbs(r));document.title=t("sources")+" | Yusuf News";return}
  if(r.p==="about"){{const ss=document.getElementById("seo-static");if(ss)ss.remove()}document.title=t("aboutT")+" | Yusuf News";app.innerHTML=crumbs(r)+`<div class="page"><h1>${t("aboutT")}</h1><p>${t("aboutP")}</p><section class="follow" aria-labelledby="fh"><h2 id="fh">${t("follow")}</h2><p>${t("followP")}</p><div class="socials">${socialHTML(S.lang,true)}</div><p><a href="${SOCIAL_ALL}" target="_blank" rel="noopener noreferrer">${t("allLinks")}</a></p></section></div>`;return}
  if(r.p.startsWith("c/")){const q=new URLSearchParams(r.q);q.set("cat",r.p.slice(2));return go("",q)}   // legacy category links
- if(r.p.startsWith("a/")){await articlePage(app,decodeURIComponent(r.p.slice(2)));{const ss=document.getElementById("seo-static");if(ss)ss.remove()}return}
-
+ 
  const f=YNF.parse(r.q),n=YNF.activeCount(f),home=r.p===""&&n===0;
  let all,info,list,title=titleFor(r,f);
  try{
@@ -207,7 +183,7 @@ async function srcPage(app){const st=S.data.status.sources||{},cnt=S.data.stats.
  app.innerHTML=`<h2 class="sec">${t("sources")}</h2>${sum}<div class="tw"><table class="src"><tr><th>${t("sources")}</th><th>${t("site")}</th><th>${t("st")}</th><th>${t("total")}</th><th>${t("newn")}/${t("dupn")}</th><th>${t("lastOk")}</th><th>${t("terms")}</th></tr>${rows.map(([k,v])=>{const x=st[k];
   const state=!v.enabled?(t("stat")[v.status]||t("off")):x&&x.ok?t("srcok"):t("srcbad");
   return `<tr><td>${esc(sname(k))}</td><td>${esc(v.site)}</td><td class="${v.enabled&&x&&x.ok?"ok":"bad"}">${state}</td><td>${cnt[k]||0}</td><td>${x&&v.enabled?`${x.added||0}/${x.duplicate||0}`:"-"}</td><td>${x&&x.last_success?ago(x.last_success):"-"}</td><td>${v.terms_url?`<a href="${esc(v.terms_url)}" target="_blank" rel="noopener nofollow">${esc(TS[v.terms_status]||v.terms_status||"")}</a>`:esc(TS[v.terms_status]||v.terms_status||"")}</td></tr>`}).join("")}</table></div>`}
-async function ticker(){try{const items=(await jget("latest.json")).articles.slice(0,15);$("#ticker").hidden=!items.length;$("#track").innerHTML=items.map(a=>`<a href="#/a/${esc(a.id)}">${esc(a.title)} <small>(${esc(sname(a.source))})</small></a>`).join("")}catch(e){}}
+async function ticker(){try{const items=(await jget("latest.json")).articles.slice(0,15);$("#ticker").hidden=!items.length;$("#track").innerHTML=items.map(a=>`<a href="${esc(su(a.url))}" target="_blank" rel="noopener nofollow">${esc(a.title)} <small>(${esc(sname(a.source))})</small></a>`).join("")}catch(e){}}
 document.addEventListener("click",e=>{const sv=e.target.closest(".save");if(sv){const id=sv.dataset.id;
  S.keep=true;if(S.saved.some(x=>x.id===id))S.saved=S.saved.filter(x=>x.id!==id);else{const a=S.list.find(x=>x.id===id);if(a)S.saved=[...S.saved,a]}
  localStorage.yn_saved_v2=JSON.stringify(S.saved);return view()}
