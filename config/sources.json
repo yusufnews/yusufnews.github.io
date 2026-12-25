@@ -145,9 +145,11 @@
       "country": "INT",
       "lang": "ar",
       "type": "rss",
-      "enabled": false,
-      "status": "skipped_terms",
-      "notes": "Feed works but no reuse terms found (copyright reserved, no terms page located). Yusuf: include only if terms clearly allow. Must be labeled if ever enabled."
+      "enabled": true,
+      "status": "enabled",
+      "notes": "Feed works but no reuse terms found (copyright reserved, no terms page located). Yusuf: include only if terms clearly allow. Must be labeled if ever enabled. | Enabled 2026-12-25 by Yusuf's decision despite terms_status=unclear (headline+snippet+link only). Feed verified 2026-12-25: 200, 100 items accepted at ingest parse.",
+      "terms_reviewed": "2026-12-25",
+      "display": "headline+snippet+link"
     },
     {
       "id": "france24en",
@@ -286,11 +288,12 @@
       "country": "ARAB",
       "lang": "ar",
       "type": "rss",
-      "enabled": false,
-      "status": "terms_unclear",
+      "enabled": true,
+      "status": "enabled",
       "terms_status": "terms_unclear",
-      "terms_reviewed": "2026-12-07",
-      "display": "headline+snippet+link"
+      "terms_reviewed": "2026-12-25",
+      "display": "headline+snippet+link",
+      "notes": "Enabled 2026-12-25 by Yusuf's decision despite terms_status=terms_unclear (headline+snippet+link only). Feed verified 2026-12-25: 200, 20 items accepted at ingest parse."
     },
     {
       "id": "reuters",
@@ -331,11 +334,12 @@
       "country": "ARAB",
       "lang": "ar",
       "type": "rss",
-      "enabled": false,
-      "status": "terms_unclear",
+      "enabled": true,
+      "status": "enabled",
       "terms_status": "terms_unclear",
-      "terms_reviewed": "2026-12-07",
-      "display": "headline+snippet+link"
+      "terms_reviewed": "2026-12-25",
+      "display": "headline+snippet+link",
+      "notes": "Enabled 2026-12-25 by Yusuf's decision despite terms_status=terms_unclear (headline+snippet+link only). Feed verified 2026-12-25: 200, 25 items accepted at ingest parse."
     },
     {
       "id": "alarabiya",
@@ -557,11 +561,12 @@
       "country": "SA",
       "lang": "ar",
       "type": "rss",
-      "enabled": false,
-      "status": "terms_unclear",
+      "enabled": true,
+      "status": "enabled",
       "terms_status": "terms_unclear",
-      "terms_reviewed": "2026-12-07",
-      "display": "headline+snippet+link"
+      "terms_reviewed": "2026-12-25",
+      "display": "headline+snippet+link",
+      "notes": "Enabled 2026-12-25 by Yusuf's decision despite terms_status=terms_unclear (headline+snippet+link only). Feed verified 2026-12-25: 200, 50 items accepted at ingest parse."
     },
     {
       "id": "saudigazette",
@@ -1441,6 +1446,54 @@
         "criterion": "newest feed item older than 12h while other sources are fresh",
         "action": "kept enabled; items keep their real dates, never shown as new; excluded only if staleness persists 7 days"
       }
+    },
+    {
+      "id": "qudsarabi",
+      "name_ar": "القدس العربي",
+      "name_en": "Al-Quds Al-Arabi",
+      "url": "https://www.alquds.co.uk/feed/",
+      "site": "www.alquds.co.uk",
+      "country": "ARAB",
+      "lang": "ar",
+      "type": "rss",
+      "enabled": true,
+      "status": "enabled",
+      "terms_status": "feed_published",
+      "terms_reviewed": "2026-12-25",
+      "display": "headline+snippet+link",
+      "notes": "Probed 2026-12-25: 200, 10 items accepted at ingest parse, robots allowed"
+    },
+    {
+      "id": "arabi21",
+      "name_ar": "عربي21",
+      "name_en": "Arabi21",
+      "url": "https://arabi21.com/feed",
+      "site": "arabi21.com",
+      "country": "ARAB",
+      "lang": "ar",
+      "type": "rss",
+      "enabled": true,
+      "status": "enabled",
+      "terms_status": "feed_published",
+      "terms_reviewed": "2026-12-25",
+      "display": "headline+snippet+link",
+      "notes": "Probed 2026-12-25: 200, 15 items accepted at ingest parse, robots allowed"
+    },
+    {
+      "id": "nna",
+      "name_ar": "الوكالة الوطنية للإعلام",
+      "name_en": "National News Agency (Lebanon)",
+      "url": "https://www.nna-leb.gov.lb/ar/rss",
+      "site": "www.nna-leb.gov.lb",
+      "country": "LB",
+      "lang": "ar",
+      "type": "rss",
+      "enabled": false,
+      "status": "stale_feed",
+      "terms_status": "feed_published",
+      "terms_reviewed": "2026-12-25",
+      "display": "headline+snippet+link",
+      "notes": "Probed 2026-12-25: feed responds (20 items) but all too_old at ingest parse; re-check later"
     }
   ]
 }

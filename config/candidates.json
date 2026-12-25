@@ -53,5 +53,8 @@
 ["fed","Federal Reserve press","INT","en","https://www.federalreserve.gov/feeds/press_all.xml"],
 ["ecb","ECB press","INT","en","https://www.ecb.europa.eu/rss/press.html"],
 ["un","UN News","INT","en","https://news.un.org/feed/subscribe/en/news/all/rss.xml"],
-["unar","أخبار الأمم المتحدة","ARAB","ar","https://news.un.org/feed/subscribe/ar/news/all/rss.xml"]
+["unar","أخبار الأمم المتحدة","ARAB","ar","https://news.un.org/feed/subscribe/ar/news/all/rss.xml"],
+["qudsarabi", "القدس العربي", "ARAB", "ar", "https://www.alquds.co.uk/feed/"],
+["arabi21", "عربي21", "ARAB", "ar", "https://arabi21.com/feed"],
+["nna", "الوكالة الوطنية للإعلام", "LB", "ar", "https://www.nna-leb.gov.lb/ar/rss"]
 ]
