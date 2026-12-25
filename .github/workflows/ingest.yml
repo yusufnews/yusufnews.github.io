@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write             # only to push the data branch with the built-in GITHUB_TOKEN
-    timeout-minutes: 8
+    timeout-minutes: 15   # ingest itself is deadline-bounded (300s prefetch); headroom for build/deploy steps
     steps:
       - uses: actions/checkout@v7
       - uses: actions/checkout@v7
