@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
 """Yusuf News ingestion. Collects into staging, validates, and swaps into data/ only if every check passes.
 Exit codes: 0 ok (data replaced or unchanged), 2 gate failed (data untouched), 1 crash (data untouched)."""
-import re, argparse, json, os, sys, time, shutil, subprocess, urllib.request, urllib.error, urllib.robotparser, datetime as dt
+import re, argparse, json, os, sys, time, shutil, subprocess, threading, urllib.request, urllib.error, urllib.robotparser, datetime as dt
+from concurrent.futures import ThreadPoolExecutor, wait as futures_wait
 from urllib.parse import urlsplit
 sys.path.insert(0, os.path.dirname(__file__))
 import yn
 
-def http_fetch(url, ua, tries=3):
+def http_fetch(url, ua, tries=2, timeout=10):
+    # Bounded: worst case per URL is tries*timeout + one short backoff (~21s),
+    # so a slow/dead feed can never stall the whole run (2026-12-25 timeout).
     last = None
     for i in range(tries):
         try:
-            raw = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": ua, "Accept-Encoding": "gzip"}), timeout=20).read()
+            raw = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": ua, "Accept-Encoding": "gzip"}), timeout=timeout).read()
             if raw[:2] == b"\x1f\x8b":
                 import gzip; raw = gzip.decompress(raw)   # some servers gzip regardless; decode, never guess
             return raw
@@ -18,16 +21,46 @@ def http_fetch(url, ua, tries=3):
             last = e
             if e.code in (401, 403, 404, 410): break   # restriction or missing: never retry or bypass
         except Exception as e: last = e
-        time.sleep(2 ** i)
+        if i + 1 < tries: time.sleep(1)
     raise last
 
+_robots_cache, _robots_lock = {}, threading.Lock()
 def robots_ok(url, ua, fetch):
-    p = urlsplit(url)
-    try:
-        rp = urllib.robotparser.RobotFileParser()
-        rp.parse(fetch(f"{p.scheme}://{p.netloc}/robots.txt", ua, 1).decode("utf8", "ignore").splitlines())
-        return rp.can_fetch(ua, url)
-    except Exception: return True
+    p = urlsplit(url); host = f"{p.scheme}://{p.netloc}"
+    with _robots_lock: rp = _robots_cache.get(host)
+    if rp is None:
+        try:
+            rp = urllib.robotparser.RobotFileParser()
+            rp.parse(fetch(f"{host}/robots.txt", ua, 1).decode("utf8", "ignore").splitlines())
+        except Exception: rp = True   # unreachable robots.txt: allowed, as before
+        with _robots_lock: _robots_cache[host] = rp
+    return True if rp is True else rp.can_fetch(ua, url)
+
+def prefetch(enabled, ua, fetch, log=print):
+    """Fetch all feeds in parallel with an overall deadline; slow feeds are
+    skipped as fetch_failed instead of cancelling the whole run. Returns
+    {source_id: (raw_or_None, error_or_None, elapsed_ms)}."""
+    deadline_s = float(os.environ.get("INGEST_DEADLINE_S", "300"))
+    workers = max(1, min(10, len(enabled)))
+    def one(s):
+        t0 = time.time()
+        try:
+            if not robots_ok(s["url"], ua, fetch): raise PermissionError("robots_disallow")
+            return s["id"], fetch(s["url"], ua), None, int((time.time() - t0) * 1000)
+        except Exception as e:
+            return s["id"], None, e, int((time.time() - t0) * 1000)
+    out, t0 = {}, time.time()
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        futs = {ex.submit(one, s): s for s in enabled}
+        done, pending = futures_wait(futs, timeout=deadline_s)
+        for f in done:
+            sid, raw, err, ms = f.result(); out[sid] = (raw, err, ms)
+        for f in pending:
+            s = futs[f]; f.cancel()
+            out[s["id"]] = (None, TimeoutError("ingest_deadline"), int((time.time() - t0) * 1000))
+            log(f"{s['id']:9} skipped: exceeded {deadline_s:.0f}s ingest deadline")
+    log(f"prefetch: {len(enabled)} sources in {time.time() - t0:.1f}s ({workers} workers)")
+    return out
 
 def run(root, data_dir, now=None, fetch=http_fetch, commit=False, log=print):
     cfg = lambda n: json.load(open(os.path.join(root, "config", n), encoding="utf-8"))
@@ -38,6 +71,7 @@ def run(root, data_dir, now=None, fetch=http_fetch, commit=False, log=print):
     try: old_status = json.load(open(os.path.join(data_dir, "status.json"), encoding="utf-8"))
     except Exception: old_status = {"sources": {}}
     enabled = [s for s in sources if s.get("enabled")]
+    fetched = prefetch(enabled, settings["user_agent"], fetch, log)
     arts, statuses, total_added = dict(old), [], 0
     st_out = {}
     for s in enabled:
@@ -45,8 +79,8 @@ def run(root, data_dir, now=None, fetch=http_fetch, commit=False, log=print):
         rec = {"ok": False, "items": 0, "added": 0, "duplicate": 0, "rejected": {}, "ms": 0, "error": None,
                "last_success": prev.get("last_success"), "consecutive_failures": prev.get("consecutive_failures", 0)}
         try:
-            if not robots_ok(s["url"], settings["user_agent"], fetch): raise PermissionError("robots_disallow")
-            raw = fetch(s["url"], settings["user_agent"])
+            raw, fetch_err, fetch_ms = fetched[s["id"]]
+            if fetch_err is not None: raise fetch_err
             try: items, rej = yn.parse_feed(raw, s, cats, now, settings, ctab)
             except Exception as pe:   # diagnostics only: log size and a short printable head of what the server sent
                 head = re.sub(r"[^\x20-\x7e]", "?", raw[:160].decode("latin-1")) if isinstance(raw, bytes) else "?"
@@ -65,7 +99,7 @@ def run(root, data_dir, now=None, fetch=http_fetch, commit=False, log=print):
             rec["lateness"] = "fetch_failed"   # we could not read the feed: says nothing about the publisher
             rec.update(error=type(e).__name__ + (":" + str(e) if isinstance(e, (PermissionError, ValueError)) else (":%s" % getattr(e, "code", "") if getattr(e, "code", None) else "")),
                        consecutive_failures=rec["consecutive_failures"] + 1)
-        rec["ms"] = int((time.time() - t0) * 1000)
+        rec["ms"] = fetched[s["id"]][2] + int((time.time() - t0) * 1000)
         statuses.append(rec); st_out[s["id"]] = rec
         log(f"{s['id']:9} ok={rec['ok']} items={rec['items']} added={rec['added']} rej={rec['rejected']} err={rec['error']}")
     for s in sources:   # disabled sources keep their last known status (last_success etc.), never dropped
